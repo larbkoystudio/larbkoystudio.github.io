@@ -1,0 +1,30 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สร้างเกมแมวเก็บปลาด้วย Scratch · LarbKoy Studio</title><meta name="author" content="LarbKoy Studio (ลาบก้อย สตูดิโอ)">
+<meta name="description" content="บทเรียน Scratch ทำทีละขั้น 7 ขั้น พร้อมสไลด์ ไฟล์เริ่มต้น และเฉลย จัดทำโดย LarbKoy Studio">
+<meta property="og:title" content="สร้างเกมแมวเก็บปลาด้วย Scratch"><meta property="og:image" content="https://larbkoystudio.github.io/covers/cat-fish-slides.webp">
+<link rel="icon" href="../../favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap"><link rel="stylesheet" href="../../style.css"></head><body>
+<header class="top"><nav aria-label="เมนู"><a href="../../">LarbKoy Studio</a><a href="../../#games">เกม</a><a href="../../#scratch">เรียน Scratch</a></nav>
+<div class="band"><div class="in"><h1>สร้างเกมแมวเก็บปลา</h1><p class="lead">ทำทีละขั้นใน Scratch จบขั้นแล้วลองเล่นทุกครั้ง ครบ 6 ขั้นได้เกมที่เล่นได้จริง ขั้นที่ 7 ตกแต่งให้เป็นเกมของเรา</p><p class="by">จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)</p>
+<div class="row"><a class="btn main" href="cat-fish-starter.sb3" download>โหลดไฟล์เริ่มต้น</a><a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">เปิด Scratch</a><a class="btn" href="#play">ลองเล่นเกม</a></div></div></div></header>
+<main>
+<section class="band" id="slides"><div class="in"><h2>สไลด์ทีละขั้น</h2><div class="steps" id="steps"></div>
+<div class="view" id="view"><img id="img" src="slides/01.webp" width="1600" height="900" alt="สร้างเกมแมวเก็บปลา"><div class="bar"><button class="btn" id="prev">ก่อนหน้า</button><output id="where" aria-live="polite">1 / 32</output><button class="btn" id="full">เต็มจอ</button><button class="btn main" id="next">ถัดไป</button></div></div>
+<p class="lead">กดปุ่มลูกศรซ้ายขวาบนคีย์บอร์ดเพื่อเปลี่ยนหน้าได้</p></div></section>
+<section class="band learn" id="files"><div class="in" style="display:block"><h2>ไฟล์ของบทเรียน</h2><ul class="files">
+<li><div><h3>ไฟล์เริ่มต้น</h3><p>มีภาพ เสียง และตัวแปรครบ แต่ยังไม่มีโค้ด ใน Scratch กด แฟ้ม → Load from your computer แล้วเลือกไฟล์นี้</p></div><a class="btn" href="cat-fish-starter.sb3" download>โหลด .sb3</a></li>
+<li><div><h3>เฉลย</h3><p>เกมที่เสร็จแล้วครบทั้ง 7 ขั้น ลองทำเองก่อนแล้วค่อยเปิดเทียบ</p></div><a class="btn" href="cat-fish-full.sb3" download>โหลด .sb3</a></li>
+<li><div><h3>สไลด์ทั้งหมด</h3><p>32 หน้า ไว้เปิดตอนไม่มีเน็ตหรือพิมพ์</p></div><a class="btn" href="cat-fish-slides.pdf">เปิด PDF</a></li></ul></div></section>
+<section class="band" id="play"><div class="in"><h2>เกมที่เราจะได้</h2><p class="lead">กดธงเขียวเพื่อเริ่ม ใช้ปุ่มลูกศรซ้ายขวา หรือปุ่มบนจอมือถือ <a href="../../games/cat-fish/">เล่นเต็มจอ</a></p><div class="playbox"><iframe src="../../games/cat-fish/" title="เกมแมวเก็บปลา หลบระเบิด" allow="fullscreen; autoplay" loading="lazy"></iframe></div></div></section>
+</main>
+<footer class="band about"><div class="in"><p>บทเรียน สไลด์ ภาพ เสียง และเกม จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ) © 2026</p><p class="lead">Scratch เป็นโครงการของ Scratch Foundation เว็บนี้ไม่ได้เกี่ยวข้องกับ Scratch Foundation</p></div></footer>
+<script src="slides.js"></script><script>{
+const STEPS=[['เริ่มต้น',1],['1 Main',6],['2 แมว',7],['3 ปลา',11],['4 ระเบิด',14],['5 คะแนน',16],['6 Game Over',19],['7 ตกแต่ง',23],['ตัวช่วยเมื่อติด',28]];
+const $=id=>document.getElementById(id),src=n=>'slides/'+String(n).padStart(2,'0')+'.webp';let at=0;
+const btns=STEPS.map(([t,n])=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=()=>go(n);$('steps').append(b);return b});
+function go(n,first){n=Math.min(SLIDES.length,Math.max(1,n));if(n===at)return;at=n;$('img').src=src(n);$('img').alt=SLIDES[n-1];$('where').textContent=n+' / '+SLIDES.length+' · '+SLIDES[n-1];
+$('prev').disabled=n===1;$('next').disabled=n===SLIDES.length;const s=STEPS.findLastIndex(x=>x[1]<=n);btns.forEach((b,i)=>b.setAttribute('aria-current',i===s));
+if(!first)history.replaceState(null,'','#slide-'+n);if(n<SLIDES.length)new Image().src=src(n+1)}
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+if($('view').requestFullscreen)$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('view').requestFullscreen();else $('full').hidden=true;
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(at-1)}});
+const m=location.hash.match(/^#slide-(\d+)$/);go(m?+m[1]:1,true);if(m)$('slides').scrollIntoView()}</script></body></html>

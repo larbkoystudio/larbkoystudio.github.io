@@ -1,0 +1,46 @@
+:root{color-scheme:light;--night:#0f3440;--ink:#14282e;--soft:#48606a;--rice:#fff8ea;--mango:#ffc247;--chili:#c93a1e;--line:#e3d5b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--rice);color:var(--ink);font:18px/1.65 'Sarabun',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Mitr',Tahoma,sans-serif;font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}p{margin:0}a{color:var(--chili)}img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:4px solid var(--mango);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{color:var(--soft);max-width:62ch;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border-radius:12px;border:2px solid var(--night);background:none;color:var(--night);font:500 18px/1.4 'Mitr',Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.btn[hidden]{display:none}.btn:disabled{opacity:.4;cursor:default}.btn:hover{background:#0f344014}.btn.main{background:var(--chili);border-color:var(--chili);color:#fff}.btn.main:hover{background:#ab2e15}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* หน้าแรก */
+.hero{position:relative;background:var(--night);color:#fff;min-height:min(640px,88vh);display:flex;flex-direction:column;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero nav,.hero .say{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;padding:16px max(5vw,16px);font-family:'Mitr',Tahoma,sans-serif}
+nav a{color:inherit;text-decoration:none;padding:8px 0}nav a:first-child{margin-right:auto;font-weight:600}nav a:hover{text-decoration:underline}
+.say{padding:clamp(16px,4vh,52px) max(5vw,16px) 330px;max-width:900px}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.12}
+.say h1+p{font:500 clamp(20px,2.4vw,28px)/1.4 'Mitr',Tahoma,sans-serif;color:var(--mango);margin-top:6px}
+.say p.d{margin-top:14px;max-width:44ch;font-size:19px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:32px 24px;margin-top:28px}
+.game{color:inherit;text-decoration:none;display:block}
+.game img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:14px;transition:transform .15s}
+.game:hover img{transform:translateY(-4px)}.game h3{font-size:22px;margin-top:12px}.game:hover h3{color:var(--chili)}
+.game p{line-height:1.5;margin-top:2px}.game small{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.learn{background:var(--mango)}
+.learn .in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.learn img{border-radius:14px}.learn .lead{color:var(--ink);margin:8px 0 22px}
+.about{background:var(--night);color:#fff}.about .lead{color:#dce8ea}.about a{color:var(--mango)}
+/* หน้าบทเรียน */
+.top{background:var(--night);color:#fff}.top .band{padding-top:12px}.top .lead{color:#dce8ea}.top .by{margin-top:14px;color:var(--mango);font-weight:600}
+.top .row{margin-top:22px}.top .btn:not(.main){border-color:#fff;color:#fff}
+.view{background:#dfeaf0;border-radius:14px;overflow:hidden;margin-top:20px;border:1px solid var(--line)}
+.view img{width:100%;aspect-ratio:16/9}.view:fullscreen{background:#0f2f4f;border:0;border-radius:0;display:flex;flex-direction:column}
+.view:fullscreen img{flex:1;object-fit:contain;aspect-ratio:auto}
+.bar{display:flex;gap:10px;align-items:center;padding:10px;background:#fff}.bar output{flex:1;text-align:center;line-height:1.35}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.steps .btn{font-size:16px;padding:6px 16px;min-height:44px}
+.steps .btn[aria-current=true]{background:var(--night);color:#fff}
+.files{list-style:none;padding:0;margin:20px 0 0;border-top:2px solid var(--night)}
+.files li{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.files div{flex:1 1 300px}
+.files h3{font-size:20px}
+.playbox{aspect-ratio:4/3;width:min(100%,800px);margin:20px auto 0}.playbox iframe{width:100%;height:100%;border:0;border-radius:14px;background:#0f2f4f}
+@media(max-width:760px){nav{gap:4px 16px;font-size:16px}.learn .in{grid-template-columns:1fr}.hero{background:#0c2c38;min-height:0}.hero>svg{top:auto;height:360px}.say{padding-bottom:290px}.bar .btn{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
