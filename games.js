@@ -41,7 +41,7 @@ const GAMES = [
   {
     name: 'Analog Land',
     about: 'เอาตัวรอดในดินแดนหลังโลกล่มสลาย เดินทีละตา ค้นซากตึก หาน้ำและอาหาร',
-    url: 'https://analog-land.larbkoystudio.workers.dev',
+    url: 'https://analog-land-mmo.pages.dev/',
     cover: 'covers/analog-land.webp',
     play: 'เมาส์หรือแตะจอ',
   },
