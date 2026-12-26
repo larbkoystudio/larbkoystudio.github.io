@@ -39,11 +39,11 @@ const GAMES = [
     play: 'เมาส์หรือแตะจอ',
   },
   {
-    name: 'บันทึกผู้ถูกอัญเชิญ',
-    about: 'The Summoned Ledger เกมสวมบทบาทแบบอ่าน ถูกเรียกไปต่างโลกโดยคนที่ตายก่อนจะบอกเหตุผล',
-    url: 'https://text-rpg-isekai.larbkoystudio.workers.dev',
-    cover: 'covers/text-rpg-isekai.webp',
-    play: 'เมาส์หรือแตะจอ',
+    name: 'Dadsoline',
+    about: 'เกม 3 มิติของพ่อกับลูกในโรงรถ ประกอบกระบะเองทุกน็อต แล้วขับขึ้นไปดูทะเลหมอก',
+    url: 'https://dadsoline.pages.dev/',
+    cover: 'covers/dadsoline.webp',
+    play: 'WASD กับเมาส์ หรือแตะจอ',
   },
   {
     name: 'Analog Land',
