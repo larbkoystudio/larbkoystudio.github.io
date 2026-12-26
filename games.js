@@ -4,11 +4,11 @@
 //   play   เล่นด้วยอะไร
 const GAMES = [
   {
-    name: 'แมวเก็บปลา หลบระเบิด',
-    about: 'พาแมวเก็บปลาที่ตกลงมา โดนระเบิดครบ 3 ครั้งจบเกม เกมที่เราสร้างด้วยกันในคาบ Scratch',
-    url: 'games/cat-fish/',
-    cover: 'covers/cat-fish-slides.webp',
-    play: 'ปุ่มลูกศร หรือปุ่มบนจอมือถือ',
+    name: 'Dadsoline',
+    about: 'เกม 3 มิติของพ่อกับลูกในโรงรถ ประกอบกระบะเองทุกน็อต แล้วขับขึ้นไปดูทะเลหมอก',
+    url: 'https://dadsoline.pages.dev/',
+    cover: 'covers/dadsoline.webp',
+    play: 'WASD กับเมาส์ หรือแตะจอ',
   },
   {
     name: 'Tub-Pu: My Toys Can Fight!',
@@ -37,13 +37,6 @@ const GAMES = [
     url: 'https://dice-auto-battle.larbkoystudio.workers.dev',
     cover: 'covers/dice-auto-battle.webp',
     play: 'เมาส์หรือแตะจอ',
-  },
-  {
-    name: 'Dadsoline',
-    about: 'เกม 3 มิติของพ่อกับลูกในโรงรถ ประกอบกระบะเองทุกน็อต แล้วขับขึ้นไปดูทะเลหมอก',
-    url: 'https://dadsoline.pages.dev/',
-    cover: 'covers/dadsoline.webp',
-    play: 'WASD กับเมาส์ หรือแตะจอ',
   },
   {
     name: 'Analog Land',

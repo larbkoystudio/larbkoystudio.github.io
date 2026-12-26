@@ -3,13 +3,14 @@
 <meta name="description" content="ภาพกิจกรรมและเกมที่สร้างใน workshop ของ LarbKoy Studio ครูและนักเรียนกลับมาเล่นและแชร์ต่อได้">
 <meta property="og:title" content="Workshop สร้างเกม · LarbKoy Studio"><meta property="og:description" content="ภาพกิจกรรมและเกมที่สร้างใน workshop"><meta property="og:image" content="https://larbkoystudio.github.io/covers/og.png"><meta property="og:url" content="https://larbkoystudio.github.io/workshop/">
 <link rel="icon" href="../favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap"><link rel="stylesheet" href="../style.css"></head><body>
-<header class="top"><nav aria-label="เมนู"><a href="../">LarbKoy Studio</a><a href="../#games">เกม</a><a href="./" aria-current="page">Workshop</a><a href="../#scratch">เรียน Scratch</a><a href="../#about">เกี่ยวกับ</a></nav>
+<header class="top"><nav aria-label="เมนู"><a href="../">LarbKoy Studio</a><a href="../#games">เกม</a><a href="./" aria-current="page">Workshop</a><a href="../#articles">บทความ</a><a href="../#about">เกี่ยวกับ</a></nav>
 <div class="band"><div class="in"><h1>Workshop สร้างเกม</h1><p class="lead">รวมภาพกิจกรรมและเกมที่สร้างด้วยกัน ครูและนักเรียนกลับมาเล่น หรือส่งลิงก์ให้เพื่อนได้ตลอด</p><p class="by">จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)</p></div></div></header>
 <main id="list"><noscript>ต้องเปิด JavaScript เพื่อดูรายการ workshop</noscript></main>
 <script src="../workshops.js"></script><script>{
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const out=(a,url)=>{a.href=url;if(/^https?:/.test(url)){a.target='_blank';a.rel='noopener'}return a};
 const cover=g=>{const m=/scratch\.mit\.edu\/projects\/(\d+)/.exec(g.url);return g.cover||(m?`https://cdn2.scratch.mit.edu/get_image/project/${m[1]}_480x360.png`:'')};
+if(!WORKSHOPS.length){const s=el('section','band'),d=el('div','in');d.append(el('h2','','ยังไม่มีรายการ'),el('p','lead','ภาพกิจกรรมและเกมจาก workshop จะมาอยู่ที่หน้านี้'));s.append(d);document.getElementById('list').append(s)}
 for(const w of WORKSHOPS){
 const s=el('section','band shop');s.id=w.id;const d=el('div','in');s.append(d);
 d.append(el('h2','',w.name));if(w.when)d.append(el('p','when',w.when));d.append(el('p','lead',w.about));

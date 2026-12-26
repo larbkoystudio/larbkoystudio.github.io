@@ -18,7 +18,7 @@
 ## ภาพหน้าปก
 `covers/hero.webp` และ `covers/og.png` สร้างจาก `tools/cover/` ใน repo `game-tutor`
 
-## บทเรียน Scratch
+## บทความ Scratch
 `scratch/cat-fish/` และ `games/cat-fish/` สร้างจาก repo `game-tutor` อย่าแก้ .sb3, PDF, `slides/`, `slides.js` ที่นี่โดยตรง
 
 © 2026 LarbKoy Studio

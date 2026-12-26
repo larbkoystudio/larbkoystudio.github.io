@@ -7,19 +7,9 @@
 //   games   เกมที่สร้างจาก workshop    { name, by, url, cover }
 //           by = ชื่อเล่นหรือชื่อกลุ่ม (เว็บเป็นสาธารณะ อย่าใส่ชื่อจริงของนักเรียน)
 //           ลิงก์ scratch.mit.edu/projects/... ดึงภาพปกให้เอง ไม่ต้องใส่ cover
+// ตัวอย่าง:
+//   { id: 'ai-1', name: 'ชื่อ workshop', about: 'อธิบาย', when: 'วันที่ สถานที่', links: [],
+//     photos: [{ src: 'photos/1.jpg', alt: 'อธิบายภาพ' }],
+//     games: [{ name: 'ชื่อเกม', by: 'กลุ่มสีฟ้า', url: '../games/ชื่อโฟลเดอร์/', cover: '../covers/ชื่อไฟล์.webp' }] },
 const WORKSHOPS = [
-  {
-    id: 'cat-fish',
-    name: 'สร้างเกมแมวเก็บปลาด้วย Scratch',
-    about: 'เริ่มจากไฟล์เริ่มต้นที่ยังไม่มีโค้ด ต่อบล็อกทีละขั้น จนได้เกมที่เล่นได้จริงภายใน 1 คาบ',
-    when: '',
-    links: [
-      { name: 'เปิดบทเรียน', url: '../scratch/cat-fish/' },
-      { name: 'โหลดไฟล์เริ่มต้น', url: '../scratch/cat-fish/cat-fish-starter.sb3' },
-    ],
-    photos: [],
-    games: [
-      { name: 'แมวเก็บปลา หลบระเบิด', by: 'เกมตัวอย่างของ LarbKoy Studio', url: '../games/cat-fish/', cover: '../covers/cat-fish-slides.webp' },
-    ],
-  },
 ];
