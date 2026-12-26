@@ -39,17 +39,17 @@ const GAMES = [
     play: 'เมาส์หรือแตะจอ',
   },
   {
-    name: 'Analog Land',
-    about: 'เอาตัวรอดในดินแดนหลังโลกล่มสลาย เดินทีละตา ค้นซากตึก หาน้ำและอาหาร',
-    url: 'https://analog-land-mmo.pages.dev/',
-    cover: 'covers/analog-land.webp',
-    play: 'เมาส์หรือแตะจอ',
-  },
-  {
     name: 'Scale x Steel',
     about: 'เกม RPG เรื่องแรกของสตูดิโอ การเดินทางของนักล่าที่เริ่มจากศูนย์',
     url: 'https://larbkoy.itch.io/scale-x-steel',
     cover: 'covers/scale-x-steel.webp',
     play: 'เปิดที่ itch.io',
+  },
+  {
+    name: 'Analog Land',
+    about: 'เอาตัวรอดในดินแดนหลังโลกล่มสลาย เดินทีละตา ค้นซากตึก หาน้ำและอาหาร',
+    url: 'https://analog-land-mmo.pages.dev/',
+    cover: 'covers/analog-land.webp',
+    play: 'ช่วงทดสอบ ต้องมีรหัสผู้ทดสอบ',
   },
 ];
