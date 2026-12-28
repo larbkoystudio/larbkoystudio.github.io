@@ -34,6 +34,7 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1.12}
 .go{margin-top:22px}
 /* หน้า workshop */
 .shop+.shop{border-top:2px solid var(--line)}.shop .when{font-weight:600;margin-top:4px}.shop .row{margin-top:20px}.shop .in>h3{font-size:24px;margin-top:40px}.shop .games{margin-top:16px}
+.like{margin-top:10px;min-height:44px;padding:6px 18px;font-size:16px}.like:disabled{opacity:1;border-color:var(--chili);color:var(--chili)}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 nav a[aria-current=page]{color:var(--mango)}
 /* หน้าบทเรียน */

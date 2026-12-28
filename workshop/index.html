@@ -4,21 +4,26 @@
 <meta property="og:title" content="Workshop สร้างเกม · LarbKoy Studio"><meta property="og:description" content="ภาพกิจกรรมและเกมที่สร้างใน workshop"><meta property="og:image" content="https://larbkoystudio.github.io/covers/og.png"><meta property="og:url" content="https://larbkoystudio.github.io/workshop/">
 <link rel="icon" href="../favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap"><link rel="stylesheet" href="../style.css"></head><body>
 <header class="top"><nav aria-label="เมนู"><a href="../">LarbKoy Studio</a><a href="../#games">เกม</a><a href="./" aria-current="page">Workshop</a><a href="../#articles">บทความ</a><a href="../#about">เกี่ยวกับ</a></nav>
-<div class="band"><div class="in"><h1>Workshop สร้างเกม</h1><p class="lead">รวมภาพกิจกรรมและเกมที่สร้างด้วยกัน ครูและนักเรียนกลับมาเล่น หรือส่งลิงก์ให้เพื่อนได้ตลอด</p><p class="by">จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)</p><div class="row"><a class="btn main" href="https://www.facebook.com/profile.php?id=61595733788198" target="_blank" rel="noopener">ติดตามเพจ Facebook</a></div></div></div></header>
+<div class="band"><div class="in"><h1>Workshop สร้างเกม</h1><p class="lead">รวมภาพกิจกรรมและเกมที่สร้างด้วยกัน ครูและนักเรียนกลับมาเล่น หรือส่งลิงก์ให้เพื่อนได้ตลอด</p><p class="by">จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)</p><div class="row"><a class="btn main" href="https://www.facebook.com/profile.php?id=61595733788198" target="_blank" rel="noopener" data-goatcounter-click="facebook">ติดตามเพจ Facebook</a></div></div></div></header>
 <main id="list"><noscript>ต้องเปิด JavaScript เพื่อดูรายการ workshop</noscript></main>
 <script>/* เติมเวลาต่อท้าย ให้ได้รายการล่าสุดทุกครั้งที่เปิด ไม่ติดแคช 10 นาทีของ GitHub Pages */document.write('<script src="../workshops.js?'+Date.now()+'"><\/script>')</script><script>{
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const out=(a,url)=>{a.href=url;if(/^https?:/.test(url)){a.target='_blank';a.rel='noopener'}return a};
 const cover=g=>{const m=/scratch\.mit\.edu\/projects\/(\d+)/.exec(g.url);return g.cover||(m?`https://cdn2.scratch.mit.edu/get_image/project/${m[1]}_480x360.png`:'')};
+/* ปุ่มหัวใจ: นับเป็น event ชื่อ like-<โฟลเดอร์เกม> ใน GoatCounter ยอดรวมจะขึ้นเมื่อเปิด "allow using the visitor counter" ในหน้าตั้งค่า GoatCounter */
+const like=x=>{const key='like-'+x.url.replace(/\/+$/,'').split('/').pop(),b=el('button','btn like');b.type='button';let n=0,on=false;try{on=!!localStorage.getItem(key)}catch{}
+const show=()=>{const k=on?Math.max(n,1):n;b.textContent=(on?'❤️ ถูกใจแล้ว':'🤍 ถูกใจ')+(k?' '+k:'');b.disabled=on;b.setAttribute('aria-label',b.textContent+' เกม '+x.name)};show();
+fetch('https://larbkoystudio.goatcounter.com/counter/'+encodeURIComponent(key)+'.json').then(r=>r.ok?r.json():0).then(j=>{if(j){n+=+String(j.count).replace(/\D/g,'')||0;show()}}).catch(()=>{});
+b.onclick=()=>{if(!window.goatcounter?.count){b.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง';return}goatcounter.count({path:key,title:'ถูกใจ '+x.name,event:true});on=true;n++;try{localStorage.setItem(key,1)}catch{}show()};return b};
 if(!WORKSHOPS.length){const s=el('section','band'),d=el('div','in');d.append(el('h2','','ยังไม่มีรายการ'),el('p','lead','ภาพกิจกรรมและเกมจาก workshop จะมาอยู่ที่หน้านี้'));s.append(d);document.getElementById('list').append(s)}
 for(const w of WORKSHOPS){
 const s=el('section','band shop');s.id=w.id;const d=el('div','in');s.append(d);
 d.append(el('h2','',w.name));if(w.when)d.append(el('p','when',w.when));d.append(el('p','lead',w.about));
 const r=el('div','row');for(const l of w.links){const a=out(el('a','btn',l.name),l.url);if(/\.sb3$/.test(l.url))a.download='';r.append(a)}
 const c=el('button','btn','คัดลอกลิงก์ไปแชร์');c.type='button';c.onclick=async()=>{const u=location.href.split('#')[0]+'#'+w.id;try{await navigator.clipboard.writeText(u);c.textContent='คัดลอกแล้ว';setTimeout(()=>c.textContent='คัดลอกลิงก์ไปแชร์',2000)}catch{prompt('คัดลอกลิงก์นี้',u)}};r.append(c);d.append(r);
-d.append(el('h3','','เกมจาก workshop นี้'));const g=el('div','games');
-for(const x of w.games){const a=out(el('a','game'),x.url),src=cover(x);if(src){const i=new Image(800,500);i.src=src;i.alt='';i.loading='lazy';a.append(i)}a.append(el('h3','',x.name),el('p','',x.by));g.append(a)}d.append(g);
+d.append(el('h3','','เกมจาก workshop นี้'),el('p','lead','ชอบเกมไหน กดหัวใจให้เพื่อนได้เลย'));const g=el('div','games');
+for(const x of w.games){const a=out(el('a','game'),x.url),src=cover(x);if(src){const i=new Image(800,500);i.src=src;i.alt='';i.loading='lazy';a.append(i)}a.append(el('h3','',x.name),el('p','',x.by));const b=el('div');b.append(a,like(x));g.append(b)}d.append(g);
 d.append(el('h3','','ภาพกิจกรรม'));
 if(w.photos.length){const p=el('div','photos');for(const x of w.photos){const a=el('a');a.href=x.src;a.target='_blank';const i=new Image();i.src=x.src;i.alt=x.alt;i.loading='lazy';a.append(i);p.append(a)}d.append(p)}else d.append(el('p','lead','ยังไม่มีภาพ จะนำมาลงหลังจบกิจกรรม'));
 document.getElementById('list').append(s)}
-if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()}</script></body></html>
+if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()}</script><script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

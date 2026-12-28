@@ -15,6 +15,14 @@
 2. เกมจาก workshop วางใน `workshop/games/<ชื่อเกม>/` และภาพปก 800x500 ใน `workshop/covers/` แล้วเพิ่ม `photos` และ `games` ใน `workshops.js`
 3. เว็บเป็นสาธารณะ ก่อนลงภาพที่เห็นหน้านักเรียนต้องได้รับอนุญาตจากโรงเรียนหรือผู้ปกครอง และใช้ชื่อเล่นหรือชื่อกลุ่มแทนชื่อจริง
 
+## สถิติผู้เข้าชม
+ดูที่ https://larbkoystudio.goatcounter.com หน้าเว็บหรือเกมใหม่ทุกหน้าต้องใส่บรรทัดนี้ก่อน `</body>` จึงจะถูกนับ
+```html
+<script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+```
+- ปุ่มหัวใจในหน้า workshop นับเป็น `like-<โฟลเดอร์เกม>` อย่าเปลี่ยนชื่อโฟลเดอร์ ไม่งั้นยอดเริ่มใหม่
+- ไม่นับเครื่องตัวเอง: เปิด https://larbkoystudio.github.io/#toggle-goatcounter หนึ่งครั้งในแต่ละเบราว์เซอร์
+
 ## ภาพหน้าปก
 `covers/hero.webp` และ `covers/og.png` สร้างจาก `tools/cover/` ใน repo `game-tutor`
 

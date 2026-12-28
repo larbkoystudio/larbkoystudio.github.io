@@ -21,9 +21,9 @@ const WORKSHOPS = [
     links: [],
     photos: [],
     games: [
-      { name: 'Fish & Gold', by: 'เกมตัวอย่างจาก LarbKoy Studio', url: '../games/fish-and-gold/', cover: '../covers/fish-and-gold.webp' },
-      { name: 'ติดเกาะ', by: 'เกมจาก workshop', url: 'games/stranded-island/', cover: 'covers/stranded-island.webp' },
-      { name: 'เกมทำขนมครก', by: 'เกมจาก workshop', url: 'games/khanom-krok/', cover: 'covers/khanom-krok.webp' },
+      { name: 'Fish & Gold', by: 'จากไอเดียของน้อง ๆ ใน workshop', url: '../games/fish-and-gold/', cover: '../covers/fish-and-gold.webp' },
+      { name: 'ติดเกาะ', by: 'จากไอเดียของน้อง ๆ ใน workshop', url: 'games/stranded-island/', cover: 'covers/stranded-island.webp' },
+      { name: 'เกมทำขนมครก', by: 'จากไอเดียของน้อง ๆ ใน workshop', url: 'games/khanom-krok/', cover: 'covers/khanom-krok.webp' },
     ],
   },
 ];

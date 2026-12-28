@@ -27,4 +27,4 @@ if(!first)history.replaceState(null,'','#slide-'+n);if(n<SLIDES.length)new Image
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 if($('view').requestFullscreen)$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('view').requestFullscreen();else $('full').hidden=true;
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(at-1)}});
-const m=location.hash.match(/^#slide-(\d+)$/);go(m?+m[1]:1,true);if(m)$('slides').scrollIntoView()}</script></body></html>
+const m=location.hash.match(/^#slide-(\d+)$/);go(m?+m[1]:1,true);if(m)$('slides').scrollIntoView()}</script><script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
