@@ -41,6 +41,15 @@ const GAMES = [
     play: 'เมาส์หรือแตะจอ',
   },
   {
+    id: 'bouncy-ball',
+    name: 'เตะบอลเด้ง',
+    group: 'กลุ่ม 7',
+    about: 'เทคบอล 1 ต่อ 1 ริมทะเล ตบลูกข้ามเน็ต ชนะแล้วเจอคู่ที่เก่งขึ้น',
+    url: 'workshop/games/bouncy-ball/',
+    cover: 'workshop/covers/bouncy-ball.webp',
+    play: 'คีย์บอร์ดหรือแตะจอ',
+  },
+  {
     id: 'my-toy-can-fight',
     name: 'Tub-Pu: My Toys Can Fight!',
     about: 'เลือกหัวหน้า จัดทีมของเล่น แล้วปล่อยให้สู้กันเอง',
