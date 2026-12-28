@@ -12,7 +12,7 @@
 ## เพิ่ม workshop
 หน้า https://larbkoystudio.github.io/workshop/ อ่านรายการจาก `workshops.js` (วิธีกรอกอยู่ต้นไฟล์)
 1. ย่อภาพกิจกรรมให้กว้างราว 1600 px แล้วใส่ใน `workshop/photos/`
-2. เพิ่ม `photos` และ `games` ใน `workshops.js`
+2. เกมจาก workshop วางใน `workshop/games/<ชื่อเกม>/` และภาพปก 800x500 ใน `workshop/covers/` แล้วเพิ่ม `photos` และ `games` ใน `workshops.js`
 3. เว็บเป็นสาธารณะ ก่อนลงภาพที่เห็นหน้านักเรียนต้องได้รับอนุญาตจากโรงเรียนหรือผู้ปกครอง และใช้ชื่อเล่นหรือชื่อกลุ่มแทนชื่อจริง
 
 ## ภาพหน้าปก

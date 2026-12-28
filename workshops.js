@@ -5,12 +5,13 @@
 //   links   ปุ่มเอกสารหรือบทเรียน      { name, url }
 //   photos  ภาพกิจกรรม ใส่ไฟล์ใน workshop/photos/   { src: 'photos/ชื่อไฟล์.jpg', alt: 'อธิบายภาพ' }
 //   games   เกมที่สร้างจาก workshop    { name, by, url, cover }
+//           เกมจาก workshop เก็บใน workshop/games/<ชื่อ>/ และปก 800x500 ใน workshop/covers/
 //           by = ชื่อเล่นหรือชื่อกลุ่ม (เว็บเป็นสาธารณะ อย่าใส่ชื่อจริงของนักเรียน)
 //           ลิงก์ scratch.mit.edu/projects/... ดึงภาพปกให้เอง ไม่ต้องใส่ cover
 // ตัวอย่าง:
 //   { id: 'ai-1', name: 'ชื่อ workshop', about: 'อธิบาย', when: 'วันที่ สถานที่', links: [],
 //     photos: [{ src: 'photos/1.jpg', alt: 'อธิบายภาพ' }],
-//     games: [{ name: 'ชื่อเกม', by: 'กลุ่มสีฟ้า', url: '../games/ชื่อโฟลเดอร์/', cover: '../covers/ชื่อไฟล์.webp' }] },
+//     games: [{ name: 'ชื่อเกม', by: 'กลุ่มสีฟ้า', url: 'games/ชื่อโฟลเดอร์/', cover: 'covers/ชื่อไฟล์.webp' }] },
 const WORKSHOPS = [
   {
     id: 'coding-game',
@@ -21,8 +22,8 @@ const WORKSHOPS = [
     photos: [],
     games: [
       { name: 'Fish & Gold', by: 'เกมตัวอย่างจาก LarbKoy Studio', url: '../games/fish-and-gold/', cover: '../covers/fish-and-gold.webp' },
-      { name: 'ติดเกาะ', by: 'เกมตัวอย่างจาก LarbKoy Studio', url: '../games/stranded-island/', cover: '../covers/stranded-island.webp' },
-      { name: 'เกมทำขนมครก', by: 'เกมตัวอย่างจาก LarbKoy Studio', url: '../games/khanom-krok/', cover: '../covers/khanom-krok.webp' },
+      { name: 'ติดเกาะ', by: 'เกมจาก workshop', url: 'games/stranded-island/', cover: 'covers/stranded-island.webp' },
+      { name: 'เกมทำขนมครก', by: 'เกมจาก workshop', url: 'games/khanom-krok/', cover: 'covers/khanom-krok.webp' },
     ],
   },
 ];
