@@ -41,6 +41,15 @@ const GAMES = [
     play: 'เมาส์หรือแตะจอ',
   },
   {
+    id: 'home-shop',
+    name: 'ขายของใช้ในบ้าน',
+    group: 'กลุ่ม 6',
+    about: 'หยิบของให้ลูกค้า คิดเงิน ทอนเงิน แล้วเอาเงินมาแต่งร้านกับแต่งตัว',
+    url: 'workshop/games/home-shop/',
+    cover: 'workshop/covers/home-shop.webp',
+    play: 'เมาส์หรือแตะจอ',
+  },
+  {
     id: 'bouncy-ball',
     name: 'เตะบอลเด้ง',
     group: 'กลุ่ม 7',
