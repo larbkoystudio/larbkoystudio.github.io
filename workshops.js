@@ -12,4 +12,15 @@
 //     photos: [{ src: 'photos/1.jpg', alt: 'อธิบายภาพ' }],
 //     games: [{ name: 'ชื่อเกม', by: 'กลุ่มสีฟ้า', url: '../games/ชื่อโฟลเดอร์/', cover: '../covers/ชื่อไฟล์.webp' }] },
 const WORKSHOPS = [
+  {
+    id: 'coding-game',
+    name: 'Coding Game สร้างสรรค์',
+    about: 'เกมที่เล่นได้เลยในเบราว์เซอร์ ทั้งบนคอมพิวเตอร์และมือถือ',
+    when: '',
+    links: [],
+    photos: [],
+    games: [
+      { name: 'Fish & Gold', by: 'เกมตัวอย่างจาก LarbKoy Studio', url: '../games/fish-and-gold/', cover: '../covers/fish-and-gold.webp' },
+    ],
+  },
 ];

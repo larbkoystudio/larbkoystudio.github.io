@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Fish &amp; Gold · LarbKoy Studio</title>
+<meta name="author" content="LarbKoy Studio (ลาบก้อย สตูดิโอ)">
+<meta name="description" content="เกม 3 มิติ ปลาทองตัวจิ๋วในคลองใหญ่ กินให้โต หนีให้รอด แล้วไปโค่นพญาชะโดที่ประตูน้ำ">
+<meta property="og:title" content="Fish &amp; Gold · LarbKoy Studio"><meta property="og:description" content="ปลาทองตัวจิ๋วในคลองใหญ่ กินให้โต หนีให้รอด แล้วไปโค่นพญาชะโด"><meta property="og:image" content="https://larbkoystudio.github.io/covers/fish-and-gold.webp"><meta property="og:url" content="https://larbkoystudio.github.io/games/fish-and-gold/">
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#0b3b3c;--panel:#0f4a48;--ink:#fff8e6;--soft:#bfe3d6;--gold:#ffc93c;--red:#e2442b;--go:#7be08a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1c7a70;color:var(--ink);font:16px/1.5 Mitr,"Noto Sans Thai",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3{font-family:Chonburi,Mitr,serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+[hidden]{display:none!important}
+button{font:500 17px/1.2 Mitr,"Noto Sans Thai",sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.main{background:var(--red);min-height:54px;padding:12px 30px;border-radius:14px;font-size:20px;box-shadow:0 5px 0 #96230f}
+.main:active{transform:translateY(4px);box-shadow:0 1px 0 #96230f}
+.alt{min-height:54px;padding:12px 22px;border-radius:14px;background:#0b3b3ccc}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vh,56px) max(5vw,18px);background:linear-gradient(#0000 55%,#06302fd9)}
+#title h1{font-size:clamp(52px,11vw,124px);color:#fff6d8;text-shadow:0 4px 0 #b4531b,0 10px 30px #7a3a1080}
+#title .tag{font-size:clamp(17px,2.4vw,22px);max-width:24em;color:#4a2412;font-weight:500}
+#title .foot{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+#title .btns{display:flex;flex-wrap:wrap;gap:14px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:15px;margin:0}
+.keys dt{color:var(--gold);font-weight:500}.keys dd{margin:0}
+</style>
+<section id="title">
+  <div>
+    <h1>Fish &amp; Gold</h1>
+    <p class="tag">ปลาทองตัวจิ๋วในคลองใหญ่ กินให้โต หนีให้รอด แล้วไปโค่นพญาชะโดที่ประตูน้ำ</p>
+  </div>
+  <div class="foot">
+    <div class="btns"><button class="main" id="play" disabled>กำลังโหลด…</button><button class="alt" id="cont" hidden>เล่นต่อ</button></div>
+    <dl class="keys" id="keysPc"><dt>เมาส์ หรือ WASD</dt><dd>ว่ายซ้าย ขวา ขึ้น ลง</dd><dt>คลิก หรือ Space</dt><dd>พุ่งกัด</dd><dt>คลิกขวา หรือ Shift</dt><dd>ว่ายทวนน้ำให้ช้าลง</dd></dl>
+    <dl class="keys" id="keysTouch" hidden><dt>ลากนิ้วบนจอ</dt><dd>ว่ายไปทุกทิศ</dd><dt>ปุ่มขวา</dt><dd>พุ่งกัด และว่ายทวนน้ำ</dd></dl>
+  </div>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:14px max(16px,2vw);text-shadow:0 1px 3px #0428}
+#hud button{pointer-events:auto}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.stat{width:min(300px,56vw)}
+#hearts{display:flex;gap:3px;flex-wrap:wrap}#hearts svg{width:26px;height:26px}
+.xp{position:relative;height:22px;border-radius:11px;background:#0b3b3cb3;margin-top:6px;overflow:hidden}
+.xp i{position:absolute;inset:0;background:#e08f12;transform-origin:0 0;transition:transform .15s}
+.xp b{position:absolute;inset:0;font:500 14px/22px Mitr,sans-serif;padding-inline:10px;color:#fff;text-shadow:0 0 4px #5a3000,0 0 2px #5a3000}
+#sk{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}#sk span{position:relative;width:34px;height:34px;border-radius:9px;background:#0b3b3cb3;padding:5px;color:var(--gold)}
+#sk em{position:absolute;right:-3px;bottom:-5px;font:600 13px/17px Mitr,sans-serif;background:var(--red);color:#fff;border-radius:8px;padding:0 5px}
+.right{display:flex;gap:8px;align-items:center}
+#gold{display:flex;align-items:center;gap:7px;font-weight:600;font-size:21px;font-variant-numeric:tabular-nums}
+#gold::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid #d98e12}
+.ic{width:44px;height:44px;border-radius:12px;background:#0b3b3cb3;padding:10px}.ic svg{display:block;width:24px;height:24px}
+#map{position:absolute;left:50%;top:18px;width:min(32vw,420px);transform:translateX(-50%);height:8px;border-radius:4px;background:#0b3b3cb3}
+#map i{position:absolute;top:0;bottom:0;width:2px;background:#fff8}#map u{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#ff8a2b;border:3px solid #fff}
+#map s{position:absolute;right:-9px;top:-7px;width:22px;height:22px;border-radius:6px;background:var(--red);border:3px solid #fff}
+#zone{position:absolute;left:0;right:0;top:27%;text-align:center;opacity:0;transition:opacity .6s}
+#zone h2{font-size:clamp(30px,5.5vw,56px);text-shadow:0 3px 14px #03302ecc}
+#hint{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);background:#0b3b3cd9;border-radius:12px;padding:9px 18px;opacity:0;transition:opacity .3s;text-align:center;width:max-content;max-width:min(86vw,520px)}
+#hide{position:absolute;left:50%;bottom:28%;transform:translateX(-50%);color:var(--go);font-weight:500}
+#bossbar{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:min(420px,34vw);text-align:center}
+#bossbar h3{font-size:22px}
+#bossbar div{height:14px;border-radius:7px;background:#2a0d0ab3;overflow:hidden;margin-top:4px}#bossbar i{display:block;height:100%;background:var(--red);transform-origin:0 0;transition:transform .2s}
+#behind{position:absolute;bottom:14px;left:50%;color:#fff;background:var(--red);border-radius:12px;padding:6px 14px;font-weight:500;transform:translateX(-50%)}
+#dashPc{position:absolute;right:max(16px,2vw);bottom:16px;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--gold) var(--p,100%),#0b3b3cb3 0);display:grid;place-items:center}
+#dashPc span{width:60px;height:60px;border-radius:50%;background:#0b3b3c;display:grid;place-items:center;font-size:16px;font-weight:500}
+#slow{position:absolute;right:max(100px,calc(2vw + 84px));bottom:16px;width:62px;height:62px;border-radius:50%;background:#0b3b3cd9;font-size:15px}
+#stick{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid #fff8}#stick i{position:absolute;left:35px;top:35px;width:44px;height:44px;border-radius:50%;background:#fffc}
+#hurt{position:fixed;inset:0;box-shadow:inset 0 0 120px 30px #e2442b;opacity:0;pointer-events:none}
+@media(max-width:640px){#map{top:78px;width:34vw;left:auto;right:26px;transform:none}#bossbar{top:128px;width:calc(100vw - 32px)}#hint{bottom:23%}#dashPc{width:92px;height:92px;bottom:26px}#dashPc span{width:76px;height:76px}#slow{right:122px;bottom:26px}#behind{bottom:132px}}
+</style>
+<section id="hud" hidden>
+  <div class="top">
+    <div class="stat"><div id="hearts"></div><div class="xp"><i id="xpI"></i><b id="xpT"></b></div><div id="sk"></div></div>
+    <div class="right"><span id="gold">0</span>
+      <button class="ic" id="mute" aria-label="เปิดปิดเสียง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="sndw" d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/></svg></button>
+      <button class="ic" id="pause" aria-label="พักเกม"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+  </div>
+  <div id="map"><i style="left:33.3%"></i><i style="left:66.6%"></i><s></s><u id="me"></u></div>
+  <div id="bossbar" hidden><h3>พญาชะโด</h3><div><i id="bossI"></i></div></div>
+  <div id="zone"><h2 id="zoneT"></h2><p id="zoneS"></p></div>
+  <div id="hide" hidden>ซ่อนตัวอยู่ ปลาใหญ่มองไม่เห็น</div>
+  <div id="hint" role="status"></div>
+  <div id="behind" hidden>ไล่หลังมาแล้ว!</div>
+  <button id="slow">ทวนน้ำ</button>
+  <button id="dashPc"><span>พุ่ง</span></button>
+  <div id="stick" hidden><i></i></div>
+</section>
+<div id="hurt"></div>
+
+<style>
+.over{position:fixed;inset:0;background:#06302fb8;display:grid;place-items:center;padding:16px;overflow:auto;touch-action:auto}
+.over>div{width:min(860px,100%);text-align:center}
+.over h2{font-size:clamp(30px,6vw,52px);color:var(--gold)}
+.over p{color:var(--soft);margin-top:6px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+#cards button{background:var(--panel);border-radius:18px;padding:22px 16px;text-align:center;display:block;border:3px solid #2b7b72;transition:transform .12s,border-color .12s}
+#cards button:hover,#cards button:focus-visible{border-color:var(--gold);transform:translateY(-6px)}
+#cards svg{width:62px;height:62px;color:var(--gold)}
+#cards h3{font-size:23px;margin:8px 0 2px}#cards small{font-size:14px;color:var(--gold)}#cards p{font-size:15px;font-weight:400;line-height:1.45}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px auto 0;max-width:640px}
+#stats b{display:block;font:400 clamp(26px,5vw,42px)/1.1 Chonburi,serif;color:#fff}#stats span{font-size:15px;color:var(--soft)}
+@media(max-width:640px){#cards{grid-template-columns:1fr;gap:10px;margin:14px 0}#cards button{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;padding:12px 14px}#cards svg{width:52px;height:52px;grid-row:1/4}#cards h3{margin:0;font-size:20px}#stats{grid-template-columns:1fr 1fr}}
+</style>
+<section class="over" id="pick" hidden><div><h2 id="pickT"></h2><p>เลือกสกิลหนึ่งอย่าง</p><div id="cards"></div><button class="alt" id="reroll"></button></div></section>
+<section class="over" id="menu" hidden><div><h2 id="menuT"></h2><p id="menuP"></p><div id="stats"></div><div class="row"><button class="main" id="menuA"></button><button class="alt" id="menuB">เริ่มใหม่ตั้งแต่ต้น</button></div></div></section>
+
+<script src="three.min.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
