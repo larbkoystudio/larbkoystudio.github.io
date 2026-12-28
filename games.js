@@ -32,6 +32,15 @@ const GAMES = [
     play: 'เมาส์ คีย์บอร์ด หรือแตะจอ',
   },
   {
+    id: 'zombie-run',
+    name: 'หนีซอมบี้',
+    group: 'กลุ่ม 3',
+    about: 'วิ่งหนีฝูงซอมบี้ในป่ากลางคืน กระโดด สไลด์ หลบ แล้วไปให้ไกลที่สุด',
+    url: 'workshop/games/zombie-run/',
+    cover: 'workshop/covers/zombie-run.webp',
+    play: 'คีย์บอร์ดหรือปัดจอ',
+  },
+  {
     id: 'khanom-krok',
     name: 'เกมทำขนมครก',
     group: 'กลุ่ม 4',
@@ -39,6 +48,15 @@ const GAMES = [
     url: 'workshop/games/khanom-krok/',
     cover: 'workshop/covers/khanom-krok.webp',
     play: 'เมาส์หรือแตะจอ',
+  },
+  {
+    id: 'forest-99-nights',
+    name: 'เอาชีวิตรอดในป่า 99 คืน',
+    group: 'กลุ่ม 5',
+    about: 'ตัดไม้ เติมกองไฟ หาน้ำและอาหาร แล้วรอดจากสัตว์ป่าให้ครบ 99 คืน',
+    url: 'workshop/games/forest-99-nights/',
+    cover: 'workshop/covers/forest-99-nights.webp',
+    play: 'เมาส์กับคีย์บอร์ด หรือแตะจอ',
   },
   {
     id: 'home-shop',

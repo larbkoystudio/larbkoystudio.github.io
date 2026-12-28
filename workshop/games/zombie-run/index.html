@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>หนีซอมบี้ · LarbKoy Studio</title>
+<meta name="author" content="LarbKoy Studio (ลาบก้อย สตูดิโอ)">
+<meta name="description" content="เกมวิ่งหนีฝูงซอมบี้ในป่ากลางคืน กระโดด สไลด์ หลบสิ่งกีดขวาง เก็บเหรียญ แล้ววิ่งให้ไกลที่สุด">
+<meta property="og:title" content="หนีซอมบี้ · LarbKoy Studio"><meta property="og:description" content="เกมวิ่งหนีฝูงซอมบี้ในป่ากลางคืน กระโดด สไลด์ หลบสิ่งกีดขวาง เก็บเหรียญ แล้ววิ่งให้ไกลที่สุด"><meta property="og:image" content="https://larbkoystudio.github.io/workshop/covers/zombie-run.webp"><meta property="og:url" content="https://larbkoystudio.github.io/workshop/games/zombie-run/">
+<link rel="icon" href="../../../favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=K2D:wght@500;700;800&family=Pattaya&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0b1a18;--mist:#24443f;--bone:#eef0d8;--blood:#c62a1c;--gold:#ffcf4a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--night);color:var(--bone);font:500 17px/1.5 K2D,"Noto Sans Thai",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+body{position:fixed;inset:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(3,9,8,.72) 100%)}
+#red{background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(150,16,8,.75) 100%);opacity:0}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(20px,env(safe-area-inset-top)) 20px max(26px,env(safe-area-inset-bottom))}
+h1,h2{font-family:Pattaya,K2D,sans-serif;font-weight:400;margin:0;line-height:1.25;text-shadow:0 4px 0 var(--blood),0 10px 26px #000}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="เกมหนีซอมบี้"></canvas>
+<div class="shade"></div><div class="shade" id="red"></div>
+
+<style>
+#title h1{font-size:clamp(68px,21vw,128px);margin-top:3vh}
+#title p{margin:0;font-size:18px;text-shadow:0 2px 6px #000}
+.push{margin-top:auto!important}
+.go{background:var(--blood);min-height:60px;padding:10px 44px;border-radius:14px;font-weight:800;font-size:24px;box-shadow:0 6px 0 #6d120a,0 14px 30px #0009}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #6d120a}
+.go:disabled{background:#4d5a55;box-shadow:0 6px 0 #2b3531}
+.keys{display:flex;gap:22px;margin:0 0 20px;padding:0;list-style:none;font-size:15px;line-height:1.3;text-shadow:0 2px 5px #000}
+.keys svg{display:block;width:42px;height:42px;margin:0 auto 4px;fill:none;stroke:var(--bone);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="screen" id="title">
+  <h1>หนีซอมบี้</h1>
+  <p id="bestline">วิ่งให้ไกลที่สุด ก่อนจะโดนกิน</p>
+  <ul class="keys push">
+    <li><svg viewBox="0 0 40 40"><path d="M20 34V7M10 17 20 7l10 10"/></svg>กระโดด</li>
+    <li><svg viewBox="0 0 40 40"><path d="M5 20h30M13 12l-8 8 8 8M27 12l8 8-8 8"/></svg>หลบ</li>
+    <li><svg viewBox="0 0 40 40"><path d="M20 6v27M10 23l10 10 10-10"/></svg>สไลด์</li>
+  </ul>
+  <button class="go" id="play" disabled>กำลังโหลด…</button>
+</section>
+
+<style>
+#hud{position:absolute;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+#hud .row{display:flex;align-items:flex-start;gap:10px}
+#m{font-weight:800;font-size:38px;line-height:1;text-shadow:0 3px 0 #000a;font-variant-numeric:tabular-nums}
+#m small{font-size:18px;margin-left:4px}
+.coin{display:flex;align-items:center;gap:7px;font-weight:800;font-size:22px;color:var(--gold);text-shadow:0 2px 0 #000a;margin-top:6px;font-variant-numeric:tabular-nums}
+.coin i{width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #b97a12}
+.ic{pointer-events:auto;width:46px;height:46px;border-radius:12px;background:#0b1a18b0;display:grid;place-items:center;padding:0}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--bone);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sp{flex:1}
+#toast{position:absolute;left:0;right:0;top:23%;text-align:center;font:400 38px/1.3 Pattaya,K2D,sans-serif;text-shadow:0 3px 0 var(--blood),0 6px 18px #000;opacity:0;transition:opacity .25s}
+#toast.on{opacity:1}
+</style>
+<div id="hud" hidden>
+  <div class="row">
+    <div><div id="m"><span id="mv">0</span><small>ม.</small></div><div class="coin"><i></i><span id="cv">0</span></div></div>
+    <span class="sp"></span>
+    <button class="ic" id="mute" aria-label="เปิดปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M17 8.5a5 5 0 0 1 0 7"/></svg></button>
+    <button class="ic" id="pause" aria-label="หยุดพัก"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div id="toast" role="status"></div>
+</div>
+
+<style>
+#rest{background:#061210c0;justify-content:center;gap:22px}
+#rest h2,#over h2{font-size:clamp(50px,15vw,84px)}
+#over dl{display:grid;grid-template-columns:auto auto;gap:2px 26px;margin:0 0 16px;font-size:19px;text-align:left;text-shadow:0 2px 5px #000}
+#over dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+#over .tot{font-size:27px;color:var(--gold)}
+#over{background:linear-gradient(transparent 45%,#061210e6 78%)}
+#why{margin:0;text-shadow:0 2px 6px #000}
+#new{margin:0 0 6px;color:var(--gold);font-weight:800;font-size:20px}
+</style>
+<section class="screen" id="rest" hidden><h2>พักหายใจ</h2><button class="go" id="resume">วิ่งต่อ</button></section>
+<section class="screen" id="over" hidden>
+  <h2>โดนกินแล้ว!</h2><p id="why"></p>
+  <p id="new" class="push">สถิติใหม่!</p>
+  <dl><dt>ระยะทาง</dt><dd id="od"></dd><dt>เหรียญ</dt><dd id="oc"></dd><dt class="tot">คะแนน</dt><dd class="tot" id="os"></dd><dt>ดีที่สุด</dt><dd id="ob"></dd></dl>
+  <button class="go" id="again">วิ่งอีกครั้ง</button>
+</section>
+
+<script src="three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+if(!window.THREE){$('play').textContent='โหลดไม่สำเร็จ ลองเปิดใหม่';throw Error('three.js missing')}
+const T=THREE,{sin,cos,PI,min,max,abs,random,floor,exp}=Math;
+const rnd=(a,b)=>a+random()*(b-a),pick=a=>a[floor(random()*a.length)],lerp=(a,b,k)=>a+(b-a)*k;
+
+/* ---------- ค่าปรับสมดุลเกม ---------- */
+const LANE=2, GRAV=27, JUMP=9.4, SLIDE=.62;
+const speedAt=d=>11+15*(1-exp(-d/1800))+d*.0006;      // ความเร็ว (ม./วินาที) เพิ่มไม่หยุด
+const gapAt=d=>max(.6,1.3-.6*(1-exp(-d/1500)));       // เวลาระหว่างแถวสิ่งกีดขวาง
+const hardAt=d=>1-exp(-d/1200);                       // 0..1 โอกาสเจอแถวยาก
+const COIN_SCORE=10;
+
+/* ---------- ฉาก ---------- */
+const FOG=0x24443f;
+const ren=new T.WebGLRenderer({canvas:$('view'),antialias:true,powerPreference:'high-performance'});
+let dpr=min(devicePixelRatio||1,2);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.1,260);
+scene.fog=new T.FogExp2(FOG,.021);
+const canvasTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+scene.background=canvasTex(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#081412');g.addColorStop(.3,'#1b3632');g.addColorStop(.45,'#24443f');g.addColorStop(1,'#24443f');x.fillStyle=g;x.fillRect(0,0,w,h)});
+
+// โค้งโลกให้ทางเดินคดเคี้ยวและตกขอบฟ้า
+const bend={value:new T.Vector2(0,.0011)};
+const curved=m=>{m.onBeforeCompile=s=>{s.uniforms.uBend=bend;s.vertexShader='uniform vec2 uBend;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nfloat bz=mvPosition.z*mvPosition.z;mvPosition.x+=bz*uBend.x;mvPosition.y-=bz*uBend.y;gl_Position=projectionMatrix*mvPosition;')};return m};
+const solid=curved(new T.MeshLambertMaterial({vertexColors:true,flatShading:true}));
+const glow=curved(new T.MeshBasicMaterial({color:0xf2ff8c,fog:false}));
+
+scene.add(new T.HemisphereLight(0xa9d6cc,0x5a4c38,1.5));
+const moonL=new T.DirectionalLight(0xdfeccb,2.1);moonL.position.set(-5,9,-9);scene.add(moonL);
+const backL=new T.DirectionalLight(0x7fb0a6,.9);backL.position.set(4,6,9);scene.add(backL);
+const torch=new T.SpotLight(0xffe3ad,70,46,.52,.7,1.05);scene.add(torch,torch.target);
+const redL=new T.PointLight(0xff3a20,10,9,1.2);redL.position.set(0,2.6,5);scene.add(redL);
+
+/* ---------- สร้างโมเดลจากชิ้นส่วน ---------- */
+const P=(geo,col,pos=[0,0,0],rot=[0,0,0],sc=[1,1,1])=>{
+  const g=geo.index?geo.toNonIndexed():geo.clone();
+  g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(...pos),new T.Quaternion().setFromEuler(new T.Euler(...rot)),new T.Vector3(...sc)));
+  g.userData.c=new T.Color(col);return g};
+const join=parts=>{let n=0;for(const p of parts)n+=p.attributes.position.count;
+  const a=new Float32Array(n*3),b=new Float32Array(n*3),c=new Float32Array(n*3);let o=0;
+  for(const p of parts){a.set(p.attributes.position.array,o*3);b.set(p.attributes.normal.array,o*3);
+    for(let i=0;i<p.attributes.position.count;i++)p.userData.c.toArray(c,(o+i)*3);o+=p.attributes.position.count}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a,3));g.setAttribute('normal',new T.BufferAttribute(b,3));g.setAttribute('color',new T.BufferAttribute(c,3));return g};
+const cyl=(a,b,h,s=7)=>new T.CylinderGeometry(a,b,h,s),box=(x,y,z)=>new T.BoxGeometry(x,y,z),ball=(r,d=1)=>new T.IcosahedronGeometry(r,d),cone=(r,h,s=7)=>new T.ConeGeometry(r,h,s);
+
+/* ตัวละคร: หันหน้าไปทาง -z */
+const human=c=>{
+  const z=c.zombie, limb=(r,l,col,end)=>join([P(cyl(r,r*.82,l,6),col,[0,-l/2,0]),...(end||[])]);
+  const root=new T.Group(),body=new T.Group();root.add(body);
+  const hips=new T.Group();hips.position.y=.86;body.add(hips);
+  const M=(g,p,x,y,zz=0)=>{const m=new T.Mesh(g,solid);m.position.set(x,y,zz);m.frustumCulled=false;p.add(m);return m};
+  const tor=[P(cyl(.25,.2,.6,8),c.shirt,[0,.32,0],[0,0,0],[1,1,.72]),P(cyl(.205,.2,.16,8),c.pants,[0,.02,0],[0,0,0],[1,1,.78])];
+  if(z)tor.push(P(box(.2,.2,.02),c.skin,[.06,.3,.165],[0,0,.3]),P(box(.13,.24,.03),0x6d1a12,[-.08,.36,-.18],[0,0,-.2]),P(cone(.07,.14,4),c.pants,[.12,.06,.13],[PI,0,0]));
+  else tor.push(P(box(.34,.42,.2),0x3f5a3c,[0,.36,.25]),P(box(.26,.16,.08),0x587a50,[0,.27,.37]),P(cyl(.07,.07,.4,8),0xc9b27a,[0,.6,.27],[0,0,PI/2]),P(ball(.17),c.shirt,[0,.62,.1],[0,0,0],[1.1,.6,.9]));
+  const torso=M(join(tor),hips,0,0);
+  const hd=[P(ball(.215,2),c.skin,[0,.2,0],[0,0,0],[.95,1.1,1]),P(cyl(.07,.08,.14,6),c.skin,[0,0,0])];
+  if(z)hd.push(P(box(.17,.07,.05),0x2a0f0c,[0,.09,-.19]),P(box(.03,.04,.02),0xd9d5b0,[-.04,.11,-.22]),P(box(.03,.04,.02),0xd9d5b0,[.04,.08,-.22]),P(ball(.12),c.hair,[.08,.36,.06],[0,0,0],[1.1,.6,1]),P(ball(.08),0x7d2a22,[-.12,.34,0]));
+  else hd.push(P(ball(.235,1),c.hair,[0,.28,.05],[0,0,0],[1,.88,1]),P(cone(.09,.2,5),c.hair,[.05,.48,.05],[.5,0,-.4]),P(box(.045,.07,.03),0x18201e,[-.08,.2,-.205]),P(box(.045,.07,.03),0x18201e,[.08,.2,-.205]),P(box(.08,.035,.02),0x6b2a1c,[0,.08,-.2]));
+  const head=M(join(hd),torso,0,.66);
+  if(z){const e=new T.Mesh(eyeG,glow);head.add(e)}
+  const aU=limb(.075,.32,c.shirt),aL=limb(.06,.3,c.skin,[P(ball(.075),c.skin,[0,-.34,0]),...(z?[P(cone(.02,.11,4),c.skin,[-.03,-.42,0],[PI,0,0]),P(cone(.02,.11,4),c.skin,[.03,-.42,0],[PI,0,0])]:[])]);
+  const lU=limb(.1,.42,c.pants),lL=limb(.078,.4,z?c.skin:c.pants,[P(box(.15,.1,.28),c.shoe,[0,-.4,-.05])]);
+  const J=(g1,g2,p,x,y,l)=>{const a=M(g1,p,x,y),b=M(g2,a,0,-l);return[a,b]};
+  return{root,body,hips,torso,head,aL:J(aU,aL,torso,-.3,.54,.32),aR:J(aU,aL,torso,.3,.54,.32),lL:J(lU,lL,hips,-.11,0,.42),lR:J(lU,lL,hips,.11,0,.42),ph:random()*6}};
+const eyeG=join([P(ball(.038),0xffffff,[-.08,.22,-.2]),P(ball(.038),0xffffff,[.08,.22,-.2])]);
+const runPose=(h,p,k=1)=>{const s=sin(p),c=cos(p);
+  h.lL[0].rotation.x=.25+s*.95*k;h.lR[0].rotation.x=.25-s*.95*k;
+  h.lL[1].rotation.x=-.35-max(0,-c)*0-max(0,cos(p+.4))*1.25*k;h.lR[1].rotation.x=-.35-max(0,-cos(p+.4))*1.25*k;
+  h.hips.position.y=.84+abs(c)*.07*k;h.torso.rotation.set(-.2,s*.16*k,0)};
+const heroPose=(h,p)=>{runPose(h,p);const s=sin(p);h.aL[0].rotation.set(-s*.95,0,-.15);h.aR[0].rotation.set(s*.95,0,.15);h.aL[1].rotation.x=h.aR[1].rotation.x=1.5;h.head.rotation.set(.12,0,0)};
+const zomPose=(h,p,t)=>{runPose(h,p,.8);h.torso.rotation.z=sin(p*.5+h.ph)*.16;h.aL[0].rotation.set(1.45+sin(p+1)*.2,0,.12);h.aR[0].rotation.set(1.25+sin(p)*.3,0,-.1);h.aL[1].rotation.x=.15;h.aR[1].rotation.x=.3;h.head.rotation.set(.1,sin(t*2+h.ph)*.2,sin(t*1.7+h.ph)*.32)};
+const newZombie=()=>human({zombie:1,skin:pick([0x86a06a,0x7a9a7c,0x9aa574]),shirt:pick([0x56646e,0x7a5b45,0x84806a,0x5a4a62]),pants:pick([0x2f3a40,0x3f372c]),hair:0x2a2620,shoe:0x221d18});
+
+/* เงาใต้เท้า */
+const blobT=canvasTex(64,64,(x)=>{const g=x.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,'rgba(0,0,0,.65)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+const blobG=new T.PlaneGeometry(1.5,1.5).rotateX(-PI/2),blobM=curved(new T.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false}));
+const blob=()=>{const m=new T.Mesh(blobG,blobM);m.position.y=.04;m.renderOrder=2;scene.add(m);return m};
+
+/* ---------- พื้นป่า ---------- */
+const TILE=16;
+const grassT=canvasTex(512,512,(x,w)=>{x.fillStyle='#33452f';x.fillRect(0,0,w,w);for(let i=0;i<2600;i++){x.fillStyle=pick(['#2a3a28','#3e5236','#26332a','#4a5a38','#54492f']);const a=random()*w,b=random()*w;x.fillRect(a,b,rnd(1,4),rnd(4,14))}});
+const pathT=canvasTex(512,1024,(x,w,h)=>{
+  for(let y=0;y<h;y+=4){const k=y/h*PI*2,l=34+sin(k*2)*10+sin(k*5)*7,r=w-34+sin(k*3)*9+cos(k*7)*6;const g=x.createLinearGradient(l-14,0,r+14,0);g.addColorStop(0,'rgba(104,88,62,0)');g.addColorStop(.08,'#68583e');g.addColorStop(.5,'#8a7655');g.addColorStop(.92,'#68583e');g.addColorStop(1,'rgba(104,88,62,0)');x.fillStyle=g;x.fillRect(l-14,y,r-l+28,4)}
+  for(let i=0;i<900;i++){x.fillStyle=pick(['#5a4b34','#9c8864','#6f5e42','#4d412f']);x.globalAlpha=.6;x.beginPath();x.ellipse(rnd(50,w-50),random()*h,rnd(1,6),rnd(1,4),0,0,7);x.fill()}
+  x.globalAlpha=.9;for(let i=0;i<130;i++){x.fillStyle=pick(['#7c3b1f','#9a5a26','#5e2f1c']);x.save();x.translate(rnd(20,w-20),random()*h);x.rotate(random()*6);x.beginPath();x.ellipse(0,0,8,3.5,0,0,7);x.fill();x.restore()}});
+grassT.wrapS=grassT.wrapT=pathT.wrapT=T.RepeatWrapping;grassT.repeat.set(8,190/8);pathT.repeat.set(1,190/TILE);grassT.anisotropy=pathT.anisotropy=4;
+const hill=x=>max(0,abs(x)-4.6)*.16;
+const gg=new T.PlaneGeometry(64,190,16,60).rotateX(-PI/2);{const p=gg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hill(p.getX(i))-.02)}gg.computeVertexNormals();
+const ground=new T.Mesh(gg,curved(new T.MeshLambertMaterial({map:grassT})));ground.position.z=-50;ground.frustumCulled=false;
+const path=new T.Mesh(new T.PlaneGeometry(8.6,190,2,60).rotateX(-PI/2),curved(new T.MeshLambertMaterial({map:pathT,transparent:true,depthWrite:false})));path.position.set(0,.02,-50);path.renderOrder=1;path.frustumCulled=false;
+scene.add(ground,path);
+
+/* ---------- พระจันทร์ + แนวป่าไกล ---------- */
+const moon=new T.Mesh(new T.PlaneGeometry(78,78),new T.MeshBasicMaterial({fog:false,transparent:true,depthWrite:false,depthTest:false,map:canvasTex(512,512,(x)=>{let g=x.createRadialGradient(256,256,70,256,256,256);g.addColorStop(0,'rgba(210,230,190,.5)');g.addColorStop(.4,'rgba(150,190,165,.16)');g.addColorStop(1,'rgba(150,190,165,0)');x.fillStyle=g;x.fillRect(0,0,512,512);
+  g=x.createRadialGradient(235,232,10,256,256,90);g.addColorStop(0,'#f8f8e2');g.addColorStop(1,'#d3dcb8');x.fillStyle=g;x.beginPath();x.arc(256,256,86,0,7);x.fill();x.fillStyle='rgba(150,165,130,.4)';for(const[a,b,r]of[[225,235,20],[285,215,13],[275,290,25],[215,295,10],[310,262,9]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}})}));
+moon.renderOrder=-3;scene.add(moon);
+const lineT=canvasTex(2048,256,(x,w,h)=>{for(const[col,n,lo,hi]of[['#1f3d38',110,90,190],['#19332f',90,60,130]]){x.fillStyle=col;for(let i=0;i<n;i++){const a=i/n*w+rnd(-8,8),t=rnd(lo,hi),b=rnd(12,30);for(const o of[-w,0,w]){x.beginPath();x.moveTo(a+o-b,h);x.lineTo(a+o-3,h-t*.5);x.lineTo(a+o-b*.6,h-t*.5);x.lineTo(a+o,h-t-20);x.lineTo(a+o+b*.6,h-t*.5);x.lineTo(a+o+3,h-t*.5);x.lineTo(a+o+b,h);x.fill()}}x.fillRect(0,h-36,w,36)}});
+lineT.wrapS=T.RepeatWrapping;lineT.repeat.x=2;
+const line=new T.Mesh(new T.CylinderGeometry(120,120,34,40,1,true),new T.MeshBasicMaterial({map:lineT,side:T.BackSide,fog:false,transparent:true,depthWrite:false}));line.position.y=-1;line.renderOrder=-2;scene.add(line);
+
+/* ---------- ต้นไม้ข้างทาง ---------- */
+const world=new T.Group();scene.add(world);   // เลื่อนทั้งกลุ่มตามระยะที่วิ่ง
+const bark=0x3c3229,bark2=0x4a3e30;
+const deadTree=()=>{const p=[P(cyl(.18,.42,5,7),bark,[0,2.5,0]),P(cyl(.08,.18,2.6,6),bark,[.25,6,0],[0,0,-.2])];
+  for(const[y,a,r,l]of[[3.2,.9,0,2.4],[4,-1,.6,2.6],[4.7,.8,2.4,2],[5.4,-.8,3.6,1.8],[6.4,.7,1,1.4]]){const e=new T.Euler(0,r,a),v=new T.Vector3(0,l/2,0).applyEuler(e);p.push(P(cyl(.02,.1,l,5),bark,[v.x,y+v.y,v.z],[0,r,a]));const w=new T.Vector3(0,l*.7,0).applyEuler(e);p.push(P(cyl(.01,.05,l*.6,4),bark,[w.x,y+w.y+l*.25,w.z],[0,r,a*.2]))}
+  for(let i=0;i<5;i++)p.push(P(cone(.2,.9,4),bark,[cos(i*1.26)*.45,.15,sin(i*1.26)*.45],[sin(i*1.26)*1.1,0,-cos(i*1.26)*1.1]));return join(p)};
+const pine=()=>join([P(cyl(.16,.28,2,6),bark,[0,1,0]),...[0,1,2,3].map(i=>P(cone(1.9-i*.42,2.5,7),[0x223a30,0x27433a,0x2c4b40,0x33564a][i],[0,2.4+i*1.35,0],[.05*(i%2),i,0]))]);
+const bush=()=>join([P(ball(.7),0x2b4431,[0,.35,0],[0,0,0],[1.2,.8,1]),P(ball(.5),0x35523a,[.7,.28,.2]),P(ball(.45),0x263d2d,[-.65,.25,-.1]),P(cone(.05,1.2,4),0x4a5f3a,[.2,.9,0],[0,0,-.3]),P(cone(.05,1.1,4),0x4a5f3a,[-.3,.85,0],[0,0,.35])]);
+const stone=()=>join([P(ball(.6,0),0x5b6862,[0,.2,0],[.4,.3,0],[1.2,.8,1]),P(ball(.35,0),0x4a5650,[.7,.1,.2])]);
+const LEN=165,BACK=38,scen=[],mtx=new T.Matrix4(),qq=new T.Quaternion(),ee=new T.Euler(),v1=new T.Vector3(),v2=new T.Vector3();
+for(const[g,n,a,b,s0,s1]of[[deadTree(),44,5.4,17,.8,1.5],[pine(),62,7,26,.9,1.8],[bush(),60,4.9,13,.6,1.3],[stone(),24,4.8,12,.5,1.3]]){
+  const im=new T.InstancedMesh(g,solid,n);im.frustumCulled=false;world.add(im);
+  const it=[];for(let i=0;i<n;i++)it.push({d:(i+random())/n*LEN-BACK,s:i%2?1:-1});scen.push({im,it,a,b,s0,s1});}
+const placeTree=(S,i)=>{const o=S.it[i],k=random();o.x=o.s*lerp(S.a,S.b,k*k);const s=rnd(S.s0,S.s1);S.im.setMatrixAt(i,mtx.compose(v1.set(o.x,hill(o.x)-.1,-o.d),qq.setFromEuler(ee.set(rnd(-.06,.06),random()*6,rnd(-.08,.08))),v2.set(s,s*rnd(.9,1.2),s)));S.im.instanceMatrix.needsUpdate=true};
+const seedTrees=()=>{for(const S of scen)S.it.forEach((o,i)=>{o.d=(i+random())/S.it.length*LEN-BACK;placeTree(S,i)})};
+
+/* หิ่งห้อย + หมอกเรี่ยดิน */
+const N=90,fp=new Float32Array(N*3);for(let i=0;i<N;i++)fp.set([rnd(-12,12),rnd(.4,5),rnd(-55,6)],i*3);
+const flyG=new T.BufferGeometry();flyG.setAttribute('position',new T.BufferAttribute(fp,3));
+const flies=new T.Points(flyG,curved(new T.PointsMaterial({color:0xd8f58a,size:.16,map:canvasTex(32,32,x=>{const g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32)}),transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false})));flies.frustumCulled=false;scene.add(flies);
+const mistT=canvasTex(128,64,x=>{x.scale(1,.5);const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(170,205,190,.34)');g.addColorStop(1,'rgba(170,205,190,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const mists=[];for(let i=0;i<9;i++){const m=new T.Mesh(new T.PlaneGeometry(16,4),curved(new T.MeshBasicMaterial({map:mistT,transparent:true,depthWrite:false,fog:false})));m.position.set((i%2?1:-1)*rnd(6,11),1.2,-i*9);m.renderOrder=3;scene.add(m);mists.push(m)}
+
+/* ---------- สิ่งกีดขวาง ---------- J=กระโดด S=สไลด์ B=ต้องหลบ */
+const logGeo=(L,seed)=>{const p=[P(cyl(.4,.44,L,9),0x6b5438,[0,.42,0],[0,0,PI/2]),P(cyl(.34,.34,L+.04,9),0xd6b983,[0,.42,0],[0,0,PI/2]),P(cyl(.2,.2,L+.06,9),0xa9824e,[0,.42,0],[0,0,PI/2])];
+  for(let i=0;i<L*1.3;i++)p.push(P(ball(.22,0),0x5f8a45,[-L/2+.4+i*.75,.78,rnd(-.12,.12)],[0,i,0],[1.5,.35,1]));p.push(P(cyl(.05,.1,.5,5),0x6b5438,[L*.2,.9,.1],[.3,0,-.5]));return join(p)};
+const graves=()=>join([P(box(.72,.75,.2),0x9aa69c,[-.42,.37,0],[-.08,.1,.07]),P(cyl(.36,.36,.2,10),0x9aa69c,[-.45,.74,-.05],[PI/2-.08,0,0],[1,1,.45]),P(box(.4,.06,.03),0x5b665f,[-.43,.55,.09],[0,.1,.07]),P(box(.15,.95,.15),0xb3bcae,[.5,.45,0],[0,0,-.12]),P(box(.55,.15,.15),0xb3bcae,[.53,.66,0],[0,0,-.12]),P(ball(.6),0x4d3f2b,[0,-.05,.25],[0,0,0],[1.6,.35,.9])]);
+const fence=()=>join([...[-.8,-.4,0,.4,.8].map((x,i)=>P(box(.2,[.9,.8,.95,.7,.88][i],.07),0xa38b63,[x,.42,0],[0,0,[.06,-.1,.03,.12,-.05][i]])),P(box(1.9,.12,.06),0x7a6545,[0,.6,.06],[0,0,.04]),P(box(1.9,.12,.06),0x7a6545,[0,.28,.06],[0,0,-.03])]);
+const archGeo=W=>{const p=[P(cyl(.34,.42,W+.7,9),0x6b5438,[0,1.86,0],[0,0,PI/2+.03]),P(cyl(.12,.17,2.3,6),0x54432e,[-W/2,1.05,.1],[0,0,-.08]),P(cyl(.12,.17,2.3,6),0x54432e,[W/2,1.05,.1],[0,0,.1])];
+  for(let i=0,n=W*2.2|0;i<n;i++){const x=-W/2+.35+i*(W-.6)/(n-1),l=rnd(.35,.62);p.push(i%2?P(box(.24,l,.04),0xd8cfae,[x,1.62-l/2,.3],[.1,0,rnd(-.1,.1)]):P(cone(.12,l+.15,5),0x5f8a45,[x,1.6-l/2,.18],[PI,0,0]))}return join(p)};
+const trunk=()=>{const p=[P(cyl(.62,.86,3.1,9),0x5d4a35,[0,1.5,0]),P(cone(.35,1.1,5),0xb8935c,[-.25,3.4,.1],[0,0,.1]),P(cone(.3,.8,5),0xb8935c,[.28,3.25,0],[0,0,-.15]),P(ball(.2),0x1a130d,[0,1.75,.62],[0,0,0],[1,1.5,.5]),P(ball(.1),0x1a130d,[-.27,2.2,.56]),P(ball(.1),0x1a130d,[.27,2.2,.56]),P(ball(.4,0),0x5f8a45,[.5,.4,.5],[0,0,0],[1,.5,1])];for(let i=0;i<6;i++)p.push(P(cone(.24,1,5),0x54432e,[cos(i)*.75,.15,sin(i)*.7],[sin(i)*1.2,0,-cos(i)*1.2]));return join(p)};
+const boulder=()=>join([P(ball(1,1),0x76847c,[0,.85,0],[.3,.5,.1],[.92,1.25,.8]),P(ball(.5,0),0x65726a,[.55,.25,.4]),P(ball(.45,0),0x65726a,[-.6,.2,.35]),P(ball(.6,0),0x5f8a45,[-.1,1.95,0],[0,.4,0],[1,.35,.9])]);
+const KIND={log:{a:'J',h:.75,z:.45,g:()=>logGeo(1.9)},graves:{a:'J',h:.75,z:.4,g:graves},fence:{a:'J',h:.75,z:.3,g:fence},logW:{a:'J',h:.75,z:.45,w:1,g:()=>logGeo(6.6)},
+  arch:{a:'S',z:.45,g:()=>archGeo(1.8)},archW:{a:'S',z:.45,w:1,g:()=>archGeo(6.8)},trunk:{a:'B',z:.7,g:trunk},rock:{a:'B',z:.7,g:boulder},zom:{a:'B',z:.4}};
+const WHY={J:'สะดุดล้ม! ปัดขึ้นเพื่อกระโดดข้าม',S:'หัวชนกิ่งไม้! ปัดลงเพื่อสไลด์ลอด',B:'ชนเข้าเต็มๆ! ปัดซ้าย-ขวาเพื่อหลบ',zom:'วิ่งเข้าอ้อมแขนซอมบี้! ปัดซ้าย-ขวาเพื่อหลบ'};
+const pool={},geos={};for(const k in KIND){pool[k]=[];if(KIND[k].g)geos[k]=KIND[k].g()}
+let obs=[];
+const spawn=(k,lane,d)=>{let o=pool[k].pop();if(!o){o={k,K:KIND[k]};if(k==='zom'){o.h=newZombie();o.m=o.h.root;o.m.rotation.y=PI;o.m.scale.setScalar(1.18)}else o.m=new T.Mesh(geos[k],solid);const s=new T.Mesh(blobG,blobM);s.position.y=.04;s.renderOrder=2;s.scale.set(o.K.w?5:1.6,1,1.4);o.m.add(s);world.add(o.m)}
+  o.d=d;o.x=lane*LANE;o.m.visible=true;o.m.position.set(o.x,0,-d);if(!o.h&&!o.K.w)o.m.rotation.y=k==='rock'?random()*6:0;obs.push(o)};
+const free=o=>{o.m.visible=false;pool[o.k].push(o)};
+
+/* ---------- เหรียญ ---------- */
+const CN=110,coinIM=new T.InstancedMesh(new T.CylinderGeometry(.3,.3,.08,14).rotateX(PI/2),curved(new T.MeshLambertMaterial({color:0xffc93c,emissive:0xb87400,emissiveIntensity:.9})),CN);coinIM.frustumCulled=false;world.add(coinIM);
+let coins=[];
+const sparks=[];for(let i=0;i<14;i++){const m=new T.Mesh(new T.OctahedronGeometry(.08),new T.MeshBasicMaterial({color:0xffe08a}));m.visible=false;scene.add(m);sparks.push({m,t:0,v:new T.Vector3()})}
+let spi=0;const burst=(x,y)=>{for(let i=0;i<4;i++){const s=sparks[spi++%14];s.t=.35;s.m.visible=true;s.m.position.set(x,y,-.3);s.v.set(rnd(-3,3),rnd(1,4),rnd(-1,2))}};
+
+/* ---------- ตัวละครในฉาก ---------- */
+const hero=human({skin:0xe0a878,shirt:0xc8321f,pants:0x34506b,hair:0x2b1c14,shoe:0xf0ead2});scene.add(hero.root);const heroS=blob();
+const SLOT=[[-1.15,3.1],[1.2,3.3],[-.45,4.3],[-1.9,4.2],[1.9,4.5],[.65,4.7],[0,5.2]];
+const horde=SLOT.map(s=>{const h=newZombie();h.s=s;h.root.scale.setScalar(rnd(1,1.15));h.sh=blob();scene.add(h.root);return h});
+
+/* ---------- เสียง (สังเคราะห์สด) ---------- */
+let AC,out,muted=false,noise;
+const audio=()=>{if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)()}catch(e){return}
+  out=AC.createGain();out.gain.value=muted?0:.8;out.connect(AC.destination);
+  noise=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;
+  const w=AC.createBufferSource();w.buffer=noise;w.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=320;f.Q.value=.8;const g=AC.createGain();g.gain.value=.05;const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.13;lg.gain.value=170;l.connect(lg).connect(f.frequency);l.start();w.connect(f).connect(g).connect(out);w.start();
+  for(const q of[55,58.3]){const o=AC.createOscillator(),a=AC.createGain();o.type='triangle';o.frequency.value=q;a.gain.value=.05;o.connect(a).connect(out);o.start()}};
+const tone=(f0,f1,t,v,type='sine',at=0)=>{if(!AC||muted)return;const n=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);o.connect(g).connect(out);o.start(n);o.stop(n+t)};
+const hiss=(f,t,v,type='lowpass')=>{if(!AC||muted)return;const n=AC.currentTime,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noise;b.type=type;b.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);s.connect(b).connect(g).connect(out);s.start(n,random());s.stop(n+t)};
+const growl=(v=.14)=>{if(!AC||muted)return;const n=AC.currentTime,t=rnd(.7,1.3),q=rnd(62,95),o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(q,n);o.frequency.linearRampToValueAtTime(q*1.4,n+t*.4);o.frequency.linearRampToValueAtTime(q*.7,n+t);l.frequency.value=rnd(18,27);lg.gain.value=22;l.connect(lg).connect(o.frequency);f.type='bandpass';f.Q.value=2.5;f.frequency.setValueAtTime(350,n);f.frequency.linearRampToValueAtTime(760,n+t*.4);f.frequency.linearRampToValueAtTime(280,n+t);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.12);g.gain.linearRampToValueAtTime(0,n+t);o.connect(f).connect(g).connect(out);o.start(n);l.start(n);o.stop(n+t);l.stop(n+t)};
+
+/* ---------- สถานะเกม ---------- */
+let store={};try{store=JSON.parse(localStorage.zombieRun||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.zombieRun=JSON.stringify(store)}catch(e){}};
+muted=!!store.muted;
+let st='title',t=0,dist=0,speed=7,lane=0,px=0,py=0,vy=0,slide=0,buf=0,bufA='',ph=0,got=0,combo=0,comboT=0,nextD=0,prevD=0,path0=0,rowN=0,hist=[],growT=2,beatT=0,deadT=0,deadSide=1,shake=0,mile=0,toastT=0,slow=1;
+const C={a:PI-.3,r:5,h:1.35,ty:1.45,tz:0,x:0};
+const toast=(s,d=1.5)=>{$('toast').textContent=s;$('toast').classList.add('on');toastT=d};
+
+const reset=()=>{obs.forEach(free);obs=[];coins=[];hist=[];dist=0;lane=0;px=py=vy=slide=buf=0;got=combo=rowN=mile=0;path0=0;nextD=34;prevD=20;shake=0;seedTrees();hero.body.rotation.set(0,0,0);hero.body.position.set(0,0,0);hero.root.rotation.set(0,0,0)};
+const start=()=>{audio();reset();st='run';slow=1;$('title').hidden=$('over').hidden=$('rest').hidden=true;$('hud').hidden=false;$('mv').textContent=$('cv').textContent=0;growl(.2);document.activeElement?.blur()};
+const act=a=>{if(st!=='run')return;
+  if(a==='L'||a==='R'){const n=lane+(a==='L'?-1:1);if(abs(n)<=1){lane=n;hiss(1800,.12,.06,'highpass')}return}
+  if(a==='U'){if(py<=.02&&vy<=0){vy=JUMP;slide=0;hiss(900,.18,.12);tone(210,420,.16,.07)}else{buf=.18;bufA='U'}}
+  else if(py>.02){vy=min(vy,-15);buf=.4;bufA='D'}else{slide=SLIDE;hiss(600,.4,.2)}};
+
+/* สร้างแถวถัดไป: มีทางรอดเสมออย่างน้อยหนึ่งเลน */
+const block=()=>pick(rowN>8?['trunk','rock','zom','zom']:['trunk','rock']),jumpK=()=>pick(['log','graves','fence']);
+const makeRow=()=>{
+  const d=nextD,h=hardAt(d),cells=['','',''],gap=max(9,speedAt(d)*gapAt(d));let wide='';
+  if(rowN===0){spawn('trunk',0,d);cells[1]='B'}
+  else if(rowN===1)wide='logW';else if(rowN===2)wide='archW';
+  else{const r=random();
+    if(r<.13)wide='logW';else if(r<.26)wide='archW';
+    else{const n=random()<h*.62?3:random()<.35+h*.5?2:1,order=[0,1,2].sort(()=>random()-.5);
+      order.slice(0,n).forEach((i,j)=>{const q=random();cells[i]=n===3&&j===0?(q<.5?'J':'S'):q<.5+h*.15?'B':q<.78?'J':'S'});
+      cells.forEach((c,i)=>{if(c)spawn(c==='B'?block():c==='J'?jumpK():'arch',i-1,d)})}}
+  if(wide){spawn(wide,0,d);cells.fill(KIND[wide].a)}
+  // เหรียญนำทางไปเลนที่ผ่านได้
+  let l=path0;if(cells[l+1]==='B'||random()<.35){const ok=[-1,0,1].filter(i=>cells[i+1]!=='B');l=pick(ok)}path0=l;
+  if(random()<.82||rowN<3){const c=cells[l+1],a=d-min(gap*.42,8),b=d+min(gap*.38,7),reach=speedAt(d)*.34;
+    for(let q=a;q<=b&&coins.length<CN;q+=1.55){const u=(q-d)/reach;coins.push({d:q,x:l*LANE,y:c==='J'?.75+max(0,1-u*u)*1.25:c==='S'&&abs(q-d)<2.2?.5:.75})}}
+  rowN++;prevD=d;nextD=d+gap*(rowN<4?1.5:1)};
+
+const die=o=>{st='dead';deadT=0;shake=.5;dist-=.35;deadSide=px>.5?-1:px<-.5?1:random()<.5?1:-1;
+  $('why').textContent=WHY[o.k]||WHY[o.K.a];
+  for(const q of obs)if(q!==o&&q.d>dist-4&&q.d<dist+13)q.m.visible=false;
+  hiss(260,.5,.9);tone(140,40,.45,.4,'square');growl(.3);setTimeout(()=>growl(.3),350);setTimeout(()=>growl(.25),900);
+  const m=floor(dist),s=m+got*COIN_SCORE,nw=s>(store.best||0);if(nw){store.best=s}save();
+  $('od').textContent=m.toLocaleString()+' ม.';$('oc').textContent=got.toLocaleString();$('os').textContent=s.toLocaleString();$('ob').textContent=store.best.toLocaleString();$('new').style.visibility=nw?'':'hidden'};
+
+/* ---------- อัปเดตทุกเฟรม ---------- */
+const histAt=z=>{const d=dist-z;for(let i=hist.length-1;i>=0;i--)if(hist[i].d<=d)return hist[i];return{x:0,y:0,s:0}};
+const HINT=['ปัดซ้าย-ขวา หลบ!','ปัดขึ้น กระโดด!','ปัดลง สไลด์!'];
+let hinted=0;
+const step=dt=>{
+  t+=dt;const run=st==='run',dead=st==='dead',ttl=st==='title';
+  if(toastT>0&&(toastT-=dt)<=0)$('toast').classList.remove('on');
+  if(!dead){speed=ttl?7.5:speedAt(dist);const od=dist;dist+=speed*dt;
+    const f=floor(ph/PI);ph+=dt*(8.5+speed*.28);if(run&&floor(ph/PI)!==f&&py<.02&&slide<=0)hiss(420,.07,.16)}
+  if(run){
+    px=lerp(px,lane*LANE,1-exp(-dt*(13+speed*.12)));
+    if(py>0||vy>0){vy-=GRAV*dt;py+=vy*dt;if(py<=0){py=0;vy=0;hiss(300,.1,.25)}}
+    if(slide>0)slide-=dt;
+    if(buf>0){buf-=dt;if(py===0&&vy===0){buf=0;act(bufA)}}
+    hist.push({d:dist,x:px,y:py,s:slide>0});if(hist.length>260)hist.splice(0,100);
+    while(nextD<dist+105)makeRow();
+    if(rowN&&hinted<3&&!store.learned){const o=obs.find(o=>o.d>dist&&o.d-dist<17);if(o&&!o.hinted){o.hinted=1;toast(HINT[hinted++],1.1);if(hinted===3){store.learned=1;save()}}}
+    // ชน
+    for(const o of obs){if(o.h&&dist>600&&o.d-dist<40){o.d-=1.4*dt;o.m.position.z=-o.d}
+      if(abs(o.d-dist)<o.K.z+.12&&(o.K.w||abs(px-o.x)<1.02)){const a=o.K.a;if(a==='B'||(a==='J'&&py<o.K.h*.62)||(a==='S'&&slide<=0)){die(o);break}}}
+    // เก็บเหรียญ
+    comboT-=dt;if(comboT<0)combo=0;
+    for(let i=coins.length;i--;){const c=coins[i];if(abs(c.d-dist)<.75&&abs(c.x-px)<.95&&abs(c.y-(py+(slide>0?.4:.8)))<1.05){coins.splice(i,1);got++;$('cv').textContent=got;combo=min(combo+1,12);comboT=.6;const q=880*2**(combo/12);tone(q,q,.09,.1,'triangle');tone(q*1.5,q*1.5,.16,.09,'triangle',.06);burst(c.x,c.y)}}
+    const m=floor(dist);if($('mv').textContent!=m)$('mv').textContent=m;
+    if(floor(dist/500)>mile){mile=floor(dist/500);toast(mile*500+' ม. ซอมบี้เร็วขึ้น!',1.8);growl(.3);growl(.25)}
+    growT-=dt;if(growT<0){growT=rnd(1.4,4)-hardAt(dist);growl(rnd(.06,.16))}
+    beatT-=dt;if(beatT<0){beatT=.85-.4*hardAt(dist);tone(62,38,.14,.4);tone(56,34,.14,.28,'sine',.16)}
+  }
+  for(let i=obs.length;i--;)if(obs[i].d<dist-9&&!dead){free(obs[i]);obs.splice(i,1)}
+  for(let i=coins.length;i--;)if(coins[i].d<dist-6)coins.splice(i,1);
+  for(const o of obs)if(o.h){zomPose(o.h,t*4+o.h.ph,t);o.h.body.rotation.z=sin(t*2+o.h.ph)*.06}
+
+  // ฮีโร่
+  hero.root.position.set(px,py,0);heroS.position.set(px,.04,0);heroS.scale.setScalar(max(.5,1-py*.25));
+  if(!dead){heroPose(hero,ph);
+    const k=1-exp(-dt*18),sl=slide>0;
+    hero.body.rotation.x=lerp(hero.body.rotation.x,sl?1.22:0,k);hero.body.position.z=lerp(hero.body.position.z,sl?-.75:0,k);hero.body.position.y=lerp(hero.body.position.y,sl?.16:0,k);
+    hero.root.rotation.z=lerp(hero.root.rotation.z,-(lane*LANE-px)*.16,k);hero.root.rotation.y=-(lane*LANE-px)*.22;
+    if(sl){hero.lL[0].rotation.x=.35;hero.lL[1].rotation.x=-.1;hero.lR[0].rotation.x=.75;hero.lR[1].rotation.x=-1.1;hero.torso.rotation.set(-.35,0,0);hero.aL[0].rotation.set(-.7,0,-.7);hero.aR[0].rotation.set(-.7,0,.7)}
+    else if(py>.05){hero.lL[0].rotation.x=1.25;hero.lL[1].rotation.x=-1.5;hero.lR[0].rotation.x=-.15;hero.lR[1].rotation.x=-1;hero.aL[0].rotation.set(-.6,0,-1.3);hero.aR[0].rotation.set(1.9,0,.5)}
+  }else{deadT+=dt;const k=min(1,deadT*3.2);hero.body.rotation.x=lerp(hero.body.rotation.x,1.5,k*.3);hero.body.position.y=lerp(hero.body.position.y,.2,k*.3);py=max(0,py-dt*5);
+    hero.root.rotation.set(0,0,0);const w=sin(t*22)*max(0,1.6-deadT)*.5;hero.aL[0].rotation.set(2.2+w,0,-.5);hero.aR[0].rotation.set(2.2-w,0,.5);hero.lL[0].rotation.x=.4+w;hero.lR[0].rotation.x=.4-w;hero.lL[1].rotation.x=hero.lR[1].rotation.x=-.5}
+
+  // ฝูงซอมบี้: วิ่งตามรอยที่ผู้เล่นผ่านมา
+  const hd=hardAt(dist),cnt=ttl||dead?7:min(5,3+floor(dist/600));
+  horde.forEach((h,i)=>{const on=i<cnt;h.root.visible=h.sh.visible=on;if(!on)return;const p=h.root.position;
+    if(dead){const n=i/(cnt-1),a=deadSide>0?lerp(-.35,3.6,n)+PI*.55:lerp(-.35,3.6,n)-PI*.98+PI*.4,r=1.15+(i%2)*.4;
+      // วงล้อมเว้นด้านกล้องไว้ให้เห็น
+      const ca=deadSide*(PI-.95),aa=ca+lerp(.95,PI*2-.95,n),k=1-exp(-dt*(2.2+i%3*.5));
+      p.x=lerp(p.x,px+sin(aa)*r,k);p.z=lerp(p.z,.7+cos(aa)*r,k);p.y=0;const far=Math.hypot(p.x-px,p.z-.7)>r+.5;
+      h.root.rotation.y=Math.atan2(p.x-px,p.z-.7);
+      zomPose(h,far?t*11+h.ph:t*3+h.ph,t);if(!far){const b=sin(t*9+h.ph*3)*.13;h.torso.rotation.x=-1+b;h.hips.position.y=.62;h.lL[0].rotation.x=h.lR[0].rotation.x=1.1;h.lL[1].rotation.x=h.lR[1].rotation.x=-1.7;h.aL[0].rotation.x=1.5+b*3;h.aR[0].rotation.x=1.5-b*3}
+    }else{const lunge=max(0,sin(t*1.1+i*2.1))**6*.45,z=h.s[1]-hd*.35-lunge-(ttl?.5:0),s=histAt(z);
+      p.set(ttl?h.s[0]*1.35:s.x+h.s[0],s.y*.95,z);h.root.rotation.set(s.s?-.5:0,0,0);zomPose(h,ph*.93+h.ph,t);if(s.y>.1){h.lL[0].rotation.x=1.1;h.lR[0].rotation.x=-.3}}
+    h.sh.position.set(p.x,.04,p.z)});
+
+  // โลกเลื่อน
+  world.position.z=dist;pathT.offset.y=dist/TILE%1;grassT.offset.y=dist/8%1;
+  for(const S of scen)S.it.forEach((o,i)=>{if(o.d<dist-BACK){o.d+=LEN;placeTree(S,i)}});
+  coins.forEach((c,i)=>coinIM.setMatrixAt(i,mtx.compose(v1.set(c.x,c.y+sin(t*3+c.d)*.05,-c.d),qq.setFromEuler(ee.set(0,t*3.4+c.d*.35,0)),v2.set(1,1,1))));coinIM.count=coins.length;coinIM.instanceMatrix.needsUpdate=true;
+  for(const s of sparks)if(s.t>0){s.t-=dt;s.m.position.addScaledVector(s.v,dt);s.m.scale.setScalar(max(.01,s.t*3));if(s.t<=0)s.m.visible=false}
+  const v=dead?0:speed*dt;for(let i=0;i<N;i++){fp[i*3]+=sin(t+i)*dt*.5;fp[i*3+1]+=cos(t*1.3+i*2)*dt*.3;fp[i*3+2]+=v*.8;if(fp[i*3+2]>7){fp[i*3+2]-=62;fp[i*3]=rnd(-12,12)}}flyG.attributes.position.needsUpdate=true;
+  for(const m of mists){m.position.z+=v;if(m.position.z>4)m.position.z-=81}
+  bend.value.x=ttl||dead?lerp(bend.value.x,0,.05):lerp(bend.value.x,sin(dist*.0065)*.0011*min(1,dist/150),.02);
+
+  // กล้อง
+  const wideV=cam.aspect>1,G=ttl?{a:PI-.3,r:wideV?4.6:5.4,h:1.25,ty:wideV?1.75:1.55,tz:.4,x:0}:dead?{a:deadSide*(PI-.95),r:5.4,h:3.1,ty:wideV?.3:-.5,tz:.6,x:px}:{a:0,r:8.1,h:5.3,ty:1,tz:-5,x:px*.62};
+  const k=1-exp(-dt*(dead?3:ttl?6:4));for(const q in C)C[q]=lerp(C[q],G[q],q==='x'&&run?1-exp(-dt*9):k);
+  shake=max(0,shake-dt);const sh=shake*.35;
+  cam.position.set(C.x+sin(C.a)*C.r+rnd(-sh,sh),C.h+rnd(-sh,sh)+(run?sin(ph*2)*.025:0),cos(C.a)*C.r);cam.lookAt(C.x,C.ty,C.tz);
+  const fov=(wideV?52:69)+(run?min(9,(speed-11)*.5):0);if(abs(cam.fov-fov)>.02){cam.fov=lerp(cam.fov,fov,k);cam.updateProjectionMatrix()}
+  const back=cos(C.a)<0;moon.position.set(back?-26:20,back?34:27,back?112:-112);moon.rotation.y=back?PI:0;
+  line.position.y=back?2:-3;
+  torch.position.set(px,py+1.7,-.4);torch.target.position.set(px*.8,.4,-13);torch.intensity=dead?20:70*(.93+.07*sin(t*31)*sin(t*7));
+  redL.position.x=px;redL.intensity=dead?26:ttl?7:6+hd*4;
+  $('red').style.opacity=dead?min(.55,deadT):run?(.1+hd*.28)*(.75+.25*sin(t*6)):0;
+  scene.fog.density=.021+hd*.006*(run?1:0);
+  if(dead&&deadT>1.7&&$('over').hidden){$('over').hidden=false;$('hud').hidden=true}
+};
+
+/* ---------- ปุ่มและการปัด ---------- */
+let sx,sy,sid=null;
+const V=document.body;
+V.addEventListener('pointerdown',e=>{if(st!=='run'||e.target.closest('button'))return;sid=e.pointerId;sx=e.clientX;sy=e.clientY});
+V.addEventListener('pointermove',e=>{if(e.pointerId!==sid)return;const x=e.clientX-sx,y=e.clientY-sy;if(max(abs(x),abs(y))<24)return;sid=null;act(abs(x)>abs(y)?(x<0?'L':'R'):(y<0?'U':'D'))});
+for(const n of['pointerup','pointercancel'])V.addEventListener(n,()=>sid=null);
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+const KEY={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',Space:'U',ArrowDown:'D',KeyS:'D'};
+addEventListener('keydown',e=>{if(e.code==='KeyP'||e.code==='Escape'){st==='run'?rest():st==='pause'&&resume();return}
+  if(st==='run'&&KEY[e.code]){e.preventDefault();if(!e.repeat)act(KEY[e.code])}
+  else if((e.code==='Enter'||e.code==='Space')&&e.target.tagName!=='BUTTON'){if(st==='title')start();else if(st==='pause')resume();else if(!$('over').hidden)start()}});
+const rest=()=>{if(st!=='run')return;st='pause';$('rest').hidden=false;AC?.suspend()};
+const resume=()=>{st='run';$('rest').hidden=true;AC?.resume();last=0};
+$('play').onclick=$('again').onclick=start;$('pause').onclick=rest;$('resume').onclick=resume;
+const showMute=()=>$('wave').setAttribute('d',muted?'M17 9l5 6M22 9l-5 6':'M17 8.5a5 5 0 0 1 0 7');showMute();
+$('mute').onclick=()=>{muted=!muted;store.muted=muted;save();showMute();if(out)out.gain.value=muted?0:.8};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();AC?.suspend()}else if(st!=='pause')AC?.resume()});
+
+const size=()=>{const w=innerWidth,h=innerHeight;if(!w||!h)return;ren.setPixelRatio(dpr);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+addEventListener('resize',size);size();
+let last=0,slowN=0;
+const frame=n=>{requestAnimationFrame(frame);if(window.__hold)return;const raw=last?(n-last)/1000:.016;last=n;
+  if(st==='pause')return;
+  if(raw>.024&&raw<.2)slowN++;else slowN=max(0,slowN-.5);if(slowN>50&&dpr>1){dpr=max(1,dpr-.35);slowN=0;size()} // เครื่องช้า ลดความละเอียดเอง
+  let dt=min(raw,.1);while(dt>0){const q=min(dt,1/50);step(q);dt-=q}
+  ren.render(scene,cam)};
+window.zombieRun={step,act,start,draw:()=>ren.render(scene,cam),get s(){return{st,dist,speed,lane,px,py,slide,got,obs,calls:ren.info.render.calls,tris:ren.info.render.triangles}},jump:d=>{obs.forEach(free);obs=[];coins=[];hist=[];dist=d;nextD=d+30;rowN=20;seedTrees();for(const S of scen)S.it.forEach((o,i)=>{o.d+=d;placeTree(S,i)})}};
+reset();dist=0;if(store.best)$('bestline').textContent='สถิติของคุณ '+store.best.toLocaleString()+' คะแนน';
+$('play').disabled=false;$('play').textContent='เริ่มวิ่ง';requestAnimationFrame(frame);
+}
+</script>
+<script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>
