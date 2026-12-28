@@ -1,6 +1,6 @@
 // รายชื่อเกมบนหน้าแรก — เพิ่มเกมใหม่ = ก๊อปบล็อก { ... }, ไปวางบนสุด แล้วแก้ข้อความ
 //   id     ชื่ออังกฤษสั้น ๆ ใช้นับหัวใจ ห้ามซ้ำและอย่าเปลี่ยนทีหลัง ไม่งั้นยอดเริ่มใหม่
-//   from   ที่มา เช่น เกมจาก workshop (ไม่ใส่ก็ได้)
+//   group  เกมจากไอเดียน้อง ๆ ใส่เลขกลุ่ม เช่น 'กลุ่ม 1' จะไปอยู่หัวข้อ "เกมจากไอเดียน้อง ๆ" ไม่ใส่ = เกมจาก studio
 //   name   ชื่อเกม            about  อธิบาย 1 ประโยค
 //   url    ลิงก์เปิดเล่น        cover  ภาพปก 800x500 ในโฟลเดอร์ covers/
 //   play   เล่นด้วยอะไร
@@ -16,7 +16,7 @@ const GAMES = [
   {
     id: 'fish-and-gold',
     name: 'Fish & Gold',
-    from: 'จากไอเดียของน้อง ๆ ใน workshop',
+    group: 'กลุ่ม 1',
     about: 'ปลาทองตัวจิ๋วในคลองใหญ่ กินให้โต หนีให้รอด แล้วไปโค่นพญาชะโด',
     url: 'games/fish-and-gold/',
     cover: 'covers/fish-and-gold.webp',
@@ -25,7 +25,7 @@ const GAMES = [
   {
     id: 'stranded-island',
     name: 'ติดเกาะ',
-    from: 'จากไอเดียของน้อง ๆ ใน workshop',
+    group: 'กลุ่ม 2',
     about: 'เอาชีวิตรอดบนเกาะร้าง หาของกิน สร้างที่อยู่ แล้วหาทางกลับบ้าน',
     url: 'workshop/games/stranded-island/',
     cover: 'workshop/covers/stranded-island.webp',
@@ -34,7 +34,7 @@ const GAMES = [
   {
     id: 'khanom-krok',
     name: 'เกมทำขนมครก',
-    from: 'จากไอเดียของน้อง ๆ ใน workshop',
+    group: 'กลุ่ม 4',
     about: 'เปิดร้านขนมครกริมคลอง หยอดแป้ง เสิร์ฟลูกค้า แล้วเก็บเงินแต่งร้าน',
     url: 'workshop/games/khanom-krok/',
     cover: 'workshop/covers/khanom-krok.webp',
