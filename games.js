@@ -50,6 +50,15 @@ const GAMES = [
     play: 'คีย์บอร์ดหรือแตะจอ',
   },
   {
+    id: 'baan-fishing',
+    name: 'ตกปลาบ้านๆ',
+    group: 'กลุ่ม 8',
+    about: 'เหวี่ยงเบ็ดกลางทุ่งนา สู้กับปลา แล้วเอาคะแนนไปแลกคันเบ็ดใหม่',
+    url: 'workshop/games/baan-fishing/',
+    cover: 'workshop/covers/baan-fishing.webp',
+    play: 'เมาส์กับคีย์บอร์ด หรือแตะจอ',
+  },
+  {
     id: 'my-toy-can-fight',
     name: 'Tub-Pu: My Toys Can Fight!',
     about: 'เลือกหัวหน้า จัดทีมของเล่น แล้วปล่อยให้สู้กันเอง',
