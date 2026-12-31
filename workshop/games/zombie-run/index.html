@@ -7,6 +7,7 @@
 <meta name="description" content="เกมวิ่งหนีฝูงซอมบี้ในป่ากลางคืน กระโดด สไลด์ หลบสิ่งกีดขวาง เก็บเหรียญ แล้ววิ่งให้ไกลที่สุด">
 <meta property="og:title" content="หนีซอมบี้ · LarbKoy Studio"><meta property="og:description" content="เกมวิ่งหนีฝูงซอมบี้ในป่ากลางคืน กระโดด สไลด์ หลบสิ่งกีดขวาง เก็บเหรียญ แล้ววิ่งให้ไกลที่สุด"><meta property="og:image" content="https://larbkoystudio.github.io/workshop/covers/zombie-run.webp"><meta property="og:url" content="https://larbkoystudio.github.io/workshop/games/zombie-run/">
 <link rel="icon" href="../../../favicon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0b1a18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="หนีซอมบี้">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=K2D:wght@500;700;800&family=Pattaya&display=swap">
 <style>
@@ -408,5 +409,7 @@ reset();dist=0;if(store.best)$('bestline').textContent='สถิติของ
 $('play').disabled=false;$('play').textContent='เริ่มวิ่ง';requestAnimationFrame(frame);
 }
 </script>
+<style>@media(orientation:portrait){#title h1{margin-top:max(3vh,48px)}}@media(max-height:520px){#gaBar{flex-direction:column}}</style>
+<script src="../../../game-app.js" data-title="#title" data-hud="#mute"></script>
 <script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
 </html>

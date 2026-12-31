@@ -1,0 +1,46 @@
+{
+ "id": "/workshop/games/bouncy-ball/",
+ "name": "เตะบอลเด้ง",
+ "short_name": "เตะบอลเด้ง",
+ "description": "เกมเทคบอล 3 มิติ 1 ต่อ 1 ริมทะเล เดาะ เตะ ตบลูกข้ามเน็ต ชนะแล้วเลือกพลังไปเจอคู่ต่อไป จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#ffb98a",
+ "theme_color": "#ffb98a",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

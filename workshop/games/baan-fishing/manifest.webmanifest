@@ -1,0 +1,46 @@
+{
+ "id": "/workshop/games/baan-fishing/",
+ "name": "ตกปลาบ้านๆ",
+ "short_name": "ตกปลาบ้านๆ",
+ "description": "เกมตกปลา 3 มิติกลางทุ่งนา เหวี่ยงเบ็ด สู้กับปลา เก็บคะแนนไปแลกคันเบ็ดและเหยื่อ แล้วสะสมปลาให้ครบสมุด จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#1d3157",
+ "theme_color": "#1d3157",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

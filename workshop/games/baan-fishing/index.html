@@ -7,6 +7,7 @@
 <meta name="description" content="เกมตกปลา 3 มิติกลางทุ่งนา เหวี่ยงเบ็ด สู้กับปลา เก็บคะแนนไปแลกคันเบ็ดและเหยื่อ แล้วสะสมปลาให้ครบสมุด">
 <meta property="og:title" content="ตกปลาบ้านๆ · LarbKoy Studio"><meta property="og:description" content="เกมตกปลา 3 มิติกลางทุ่งนา เหวี่ยงเบ็ด สู้กับปลา เก็บคะแนนไปแลกคันเบ็ดและเหยื่อ แล้วสะสมปลาให้ครบสมุด"><meta property="og:image" content="https://larbkoystudio.github.io/workshop/covers/baan-fishing.webp"><meta property="og:url" content="https://larbkoystudio.github.io/workshop/games/baan-fishing/">
 <link rel="icon" href="../../../favicon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1d3157"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ตกปลาบ้านๆ">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sriracha&display=swap">
 <style>
@@ -737,5 +738,7 @@ let last=performance.now();
 function loop(n){if(window.__stop)return;requestAnimationFrame(loop);const dt=min(.05,(n-last)/1000);last=n;if(dt<=0)return;size();step(dt);renderer.render(scene,cam)}
 requestAnimationFrame(loop);
 </script>
+<style>@media(max-width:400px){#menu{gap:5px;right:10px}#menu button{width:44px;height:44px}}</style>
+<script src="../../../game-app.js" data-title="#title" data-hud="#bsnd"></script>
 <script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
 </html>

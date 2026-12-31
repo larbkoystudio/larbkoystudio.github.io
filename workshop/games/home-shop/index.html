@@ -7,6 +7,7 @@
 <meta name="description" content="เกมเปิดร้านขายของใช้ในบ้าน 3 มิติ หยิบของตามที่ลูกค้าสั่ง คิดเงิน ทอนเงิน แล้วเอาเงินไปแต่งร้านและแต่งตัว">
 <meta property="og:title" content="ขายของใช้ในบ้าน · LarbKoy Studio"><meta property="og:description" content="เกมเปิดร้านขายของใช้ในบ้าน 3 มิติ หยิบของตามที่ลูกค้าสั่ง คิดเงิน ทอนเงิน แล้วเอาเงินไปแต่งร้านและแต่งตัว"><meta property="og:image" content="https://larbkoystudio.github.io/workshop/covers/home-shop.webp"><meta property="og:url" content="https://larbkoystudio.github.io/workshop/games/home-shop/">
 <link rel="icon" href="../../../favicon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#35b5dd"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ขายของ">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap">
 <style>
@@ -503,5 +504,6 @@ resize(); Object.assign(camP,camT); title(); Object.assign(camP,camT);
 window.G={step,slots,v3,R,scene,cam,get S(){return S},get order(){return order},get total(){return total},get pay(){return pay},get phase(){return phase},pickItem,openShop,camP,camT};
 R.setAnimationLoop(()=>{ if(window.STOP)return; const n=performance.now(),dt=min(.05,(n-last)/1000); last=n; step(dt); R.render(scene,cam); });
 </script>
+<script src="../../../game-app.js" data-title="#over" data-hud="#bSnd"></script>
 <script data-goatcounter="https://larbkoystudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
 </html>

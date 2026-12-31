@@ -1,0 +1,46 @@
+{
+ "id": "/workshop/games/forest-99-nights/",
+ "name": "เอาชีวิตรอดในป่า 99 คืน",
+ "short_name": "ป่า 99 คืน",
+ "description": "เกมเอาชีวิตรอด 3 มิติในป่าดงดิบ ตัดไม้ เติมกองไฟ หาน้ำและอาหาร แล้วรอดจากสัตว์ป่าให้ครบ 99 คืน จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0d1510",
+ "theme_color": "#0d1510",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

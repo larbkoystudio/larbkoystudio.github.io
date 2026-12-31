@@ -1,0 +1,46 @@
+{
+ "id": "/workshop/games/khanom-krok/",
+ "name": "เกมทำขนมครก",
+ "short_name": "ขนมครก",
+ "description": "เกม 3 มิติ เปิดร้านขนมครกริมคลอง หยอดแป้ง เสิร์ฟลูกค้า แล้วเก็บเงินแต่งร้าน จัดทำโดย LarbKoy Studio (ลาบก้อย สตูดิโอ)",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#e8246d",
+ "theme_color": "#e8246d",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
